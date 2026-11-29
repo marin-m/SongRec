@@ -219,9 +219,18 @@ cargo run --release --no-default-features -F gui,ffmpeg
 
 ```
 
-For the latter, you will then find the project's binary (that you will be able to move or execute directly) at `target/release/songrec`.
-
 Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
+
+If you need SongRec in `/usr/local`, this will compile and install the project:
+
+```bash
+git clone https://github.com/marin-m/songrec
+cd songrec
+
+meson setup build
+meson compile -C build
+sudo meson install -C build
+```
 
 ### Building the Snap package
 
