@@ -221,7 +221,7 @@ cargo run --release --no-default-features -F gui,ffmpeg
 
 Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
 
-If you need SongRec in `/usr/local`, this will compile and install the project:
+If you need SongRec in `/usr/local`, this will compile and install the project (including translations, manpages, desktop file and internationalized AppStream file):
 
 ```bash
 git clone https://github.com/marin-m/songrec
