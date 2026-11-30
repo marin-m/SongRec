@@ -319,7 +319,7 @@ See: https://github.com/marin-m/SongRec/issues/265 + https://github.com/RustAudi
 
 Please follow the [GNOME Code of conduct](https://conduct.gnome.org/) when interacting within the boundaries of the project.
 
-Generative AI-based tools may be tolerated in assisting producing code, but:
+Generative AI-based tools may be tolerated (while keeping [highly discouraged for various reasons](https://eugenrochko.com/robots)) in assisting producing code, but:
 * Keep in mind that frontier models are produced by ethically bad companies, harm the planet and degrade trust
 * Don't use these instead of your brain
 * In order to ensure quality, always review *all* their output
