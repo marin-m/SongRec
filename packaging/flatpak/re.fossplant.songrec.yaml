@@ -33,6 +33,7 @@ modules:
     buildsystem: meson
     config-opts:
       - -Dpipewire=disabled
+      - -Dmanpages=disabled
     sources:
       - type: dir
         path: ../../

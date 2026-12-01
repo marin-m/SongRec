@@ -12,7 +12,7 @@ project(
         'version',
         check: true,
     ).stdout(),
-    meson_version: '>=1.1',
+    meson_version: '>=1.10',
 )
 
 gnome = import('gnome')

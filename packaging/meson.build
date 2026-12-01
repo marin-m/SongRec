@@ -4,7 +4,9 @@ subdir('freedesktop')
 
 install_subdir('icons', install_dir: share)
 
-subdir('xtask-mangen')
+if get_option('manpages').enabled()
+    subdir('xtask-mangen')
+endif
 
 # meson.add_dist_script('meson-helper/meson-dist-vendor.sh')
 

@@ -36,17 +36,28 @@ fn find_translations_directory(current_exe: &Path) -> Option<PathBuf> {
         .find(|path| path.is_dir())
 }
 
-/// Where translations are looked for, in order: a "translations" directory
-/// next to the binary, then in "../.." (assuming that the binary is in
-/// something like "target/release" or "target/debug" from the root of the
-/// source tree), then a "../share" directory (for a binary in a directory
-/// like "/usr/bin" or "/usr/local/bin")
+/// Where translations are looked for, in order:
+/// - "translations" directory next to the binary
+/// - "../.." (assuming that the binary is in something
+///   like "target/release" or "target/debug" from the root
+///   of the source tree)
+/// - "../../.." (assuming an extra layer of indirection
+///   in case of `meson build`)
+/// - "../share" directory (for a binary in a directory
+///   like "/usr/bin" or "/usr/local/bin")
 fn translations_directory_candidates(current_exe: &Path) -> Vec<PathBuf> {
     let Some(binary_dir) = current_exe.parent() else {
         return Vec::new();
     };
     let mut candidates = vec![binary_dir.join("translations").join("locale")];
     if let Some(source_root) = binary_dir.parent().and_then(Path::parent) {
+        candidates.push(source_root.join("translations").join("locale"));
+    }
+    if let Some(source_root) = binary_dir
+        .parent()
+        .and_then(Path::parent)
+        .and_then(Path::parent)
+    {
         candidates.push(source_root.join("translations").join("locale"));
     }
     if let Some(prefix) = binary_dir.parent() {

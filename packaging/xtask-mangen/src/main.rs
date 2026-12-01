@@ -1,5 +1,9 @@
-use clap::{Arg, ArgAction, Command, command, Parser};
+mod internationalization;
+
+use clap::{Arg, ArgAction, Command, Parser, command};
 use gettextrs::gettext;
+
+use crate::internationalization::setup_internationalization;
 
 #[derive(Parser)]
 struct MangenArgs {
@@ -234,6 +238,11 @@ macro_rules! app {
 }
 
 fn main() {
+    eprintln!(
+        "Using translation files at: {:?}",
+        setup_internationalization()
+    );
+
     let args = MangenArgs::parse();
 
     // Generate manpages
