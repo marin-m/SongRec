@@ -82,6 +82,7 @@ mod tests {
             [
                 path(b"/opt/caf\xe9/bin/translations/locale"),
                 path(b"/opt/translations/locale"),
+                path(b"/translations/locale"),
                 path(b"/opt/caf\xe9/share/locale"),
             ]
         );

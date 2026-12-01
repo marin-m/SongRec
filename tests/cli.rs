@@ -139,11 +139,6 @@ fn empty_temp_dir(name: &str) -> std::path::PathBuf {
     path
 }
 
-fn assert_is_empty(directory: &std::path::Path, args: &[&str]) {
-    let left: Vec<_> = std::fs::read_dir(directory).unwrap().collect();
-    assert!(left.is_empty(), "songrec {:?} left {:?}", args, left);
-}
-
 /// Run songrec with STDIN as its standard input and TEMP_DIR as its
 /// temporary directory
 fn run_songrec_with_stdin(args: &[&str], stdin: &[u8], temp_dir: &std::path::Path) -> Output {
