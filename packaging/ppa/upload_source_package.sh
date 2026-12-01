@@ -29,7 +29,6 @@ for version in resolute stonking tenacious; do
     rm -rf python-version/.ruff_cache python-version/.venv .ruff_cache
 
     cargo vendor --locked vendor | sed 's/^directory = ".*"/directory = "vendor"/g' >> .cargo/config.toml
-    cargo vendor --manifest-path packaging/xtask-mangen/Cargo.toml --locked vendor | sed 's/^directory = ".*"/directory = "vendor"/g' >> .cargo/config.toml
 
     # "dpkg-source" will destroy the ".gitignore" files from source archive anyway.
     # Prevent "cargo" to check for their presence.
