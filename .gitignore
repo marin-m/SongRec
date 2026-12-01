@@ -20,7 +20,6 @@ repo/
 man/
 dist/
 .flatpak-builder/
-.cargo/
 
 # The following is related to snap packages
 stage/

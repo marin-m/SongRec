@@ -24,8 +24,7 @@ cd "${temp_dir}/songrec-${PKGVER}"
 rm -rf target/ vendor/ .flatpak-builder packaging/flatpak/.flatpak-builder repo .cargo
 rm -rf python-version/.ruff_cache python-version/.venv .ruff_cache
 
-mkdir -p .cargo
-cargo vendor --locked vendor | sed 's/^directory = ".*"/directory = "vendor"/g' > .cargo/config.toml
+cargo vendor --locked vendor | sed 's/^directory = ".*"/directory = "vendor"/g' >> .cargo/config.toml
 
 # "dpkg-source" will destroy the ".gitignore" files from source archive anyway.
 # Prevent "cargo" to check for their presence.

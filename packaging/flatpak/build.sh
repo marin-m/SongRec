@@ -6,10 +6,6 @@ set -ex
 # Move to the application's root
 cd "$(dirname "$0")/../.."
 
-# Store offline sources for dependencies (required to build on Flathub)
-# mkdir -p .cargo
-# cargo vendor --locked vendor | sed 's/^directory = ".*"/directory = "vendor"/g' > .cargo/config.toml
-
 # Install the required Flatpak runtime and SDK
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub org.gnome.Sdk//51 --user -y

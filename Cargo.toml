@@ -51,12 +51,8 @@ app_dirs = { version = "1.2.1" } # For obtaining and creating either the %APPDAT
 soup3 = { version = "0.9.0", features = [ "v3_4" ] }
 
 [build-dependencies]
-gettext-sys = { version = "0.27.0", features = ["gettext-system"] }
 image = { version = "0.25.9", default-features = false, features = ["png"] }
-gettext-rs = { version = "0.8.0" }
 tempfile = "3.27.0"
-clap_mangen = "0.3.0"
-clap = { version = "4.5.56", features = ["cargo"] }
 glib-build-tools = "0.22.8"
 
 [dev-dependencies]

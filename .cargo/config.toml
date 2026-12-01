@@ -1,0 +1,2 @@
+[alias]
+xtask-mangen = "run --manifest-path ./packaging/xtask-mangen/Cargo.toml --"

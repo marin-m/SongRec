@@ -1,0 +1,18 @@
+[package]
+name = "xtask-mangen"
+license = "GPL-3.0+"
+description = "SongRec component for generating manpages during the Meson build process."
+version = "0.8.3"
+edition = "2024"
+rust-version = "1.92"
+authors = ["marin-m"]
+
+[dependencies]
+gettext-sys = { version = "0.27.0", features = ["gettext-system"] }
+gettext-rs = { version = "0.8.0" }
+clap = { version = "4.6.0", features = ["cargo", "derive"] } # For argument parsing
+clap_mangen = "0.3.0"
+
+[features]
+default = ["gui"]
+gui = []
