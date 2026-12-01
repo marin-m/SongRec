@@ -28,7 +28,7 @@ rodio = { version = "0.23.0", default-features = false, features = [
     "vorbis", "hound", "minimp3", "symphonia-aiff", "symphonia-alac",
     "symphonia-aac", "symphonia-mkv", "flac"
 ]} # For reading WAV/MP3/FLAC/OGG files, resampling and playing audio.
-clap = { version = "4.6.0", features = ["cargo"] } # For argument parsing
+clap = { version = "4.6.0", features = ["cargo", "derive"] } # For argument parsing
 serde_json = "1.0.57" # For decoding and encoding JSON
 uuid = { version = "1.23.0", features = ["v4"] }
 glib = { version = "0.22.10", features = ["log", "v2_66"] }
