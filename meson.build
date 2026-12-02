@@ -16,6 +16,7 @@ project(
 )
 
 gnome = import('gnome')
+fs = import('fs')
 
 ##################
 ## DEPENDENCIES ##
@@ -52,7 +53,11 @@ cargo_env = {
 }
 
 if host_machine.system() == 'darwin'
-    cargo_env['GETTEXT_DIR'] = '/opt/homebrew'
+    if fs.is_dir('/opt/homebrew')
+        cargo_env += {'GETTEXT_DIR': '/opt/homebrew'}
+    else
+        warning('Please install `gettext` through Homebrew to enable app localization')
+    endif
 endif
 
 target_dir = meson.project_build_root() / 'target'
