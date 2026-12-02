@@ -158,7 +158,7 @@ MSYS2 with UCRT64 (Windows 10+):
 ```bash
 A="mingw-w64-ucrt-x86_64-"
 pacman -Sy ${A}git ${A}blueprint-compiler ${A}upx ${A}7zip unzip \
-    grep ${A}sed ${A}gettext-runtime gettext ${A}gcc ${A}libadwaita \
+    grep ${A}sed diffutils ${A}gettext-runtime gettext ${A}gcc ${A}libadwaita \
     ${A}glib2 ${A}gtk4 ${A}pkgconf ${A}dbus ${A}openssl ${A}libsoup3 ${A}nsis \
     ${A}adwaita-icon-theme
 ```

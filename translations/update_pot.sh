@@ -5,7 +5,7 @@ set -ex # Exit on error, print commands
 cd "$(dirname "$0")/.."
 
 # Dependencies:
-# sudo apt install gettext sed
+# sudo apt install gettext sed diffutils
 
 # Extract the translation strings present in the Glade file
 
