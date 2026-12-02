@@ -213,7 +213,6 @@ songrec
 git clone https://github.com/marin-m/SongRec
 cd SongRec
 cp -a .github/hooks/* .git/hooks/ # Or (less secure): git config core.hooksPath .github/hooks
-cd songrec
 # On Linux:
 cargo run --release --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
 # On macOS or Windows:

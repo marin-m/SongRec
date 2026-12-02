@@ -23,7 +23,7 @@ jobs:
 
       - name: Run tests
         run: |
-          sh -c 'cd songrec; RUST_BACKTRACE=full cargo test --release'
+          RUST_BACKTRACE=full cargo test --release
 
       - name: CI Build
         run: |
