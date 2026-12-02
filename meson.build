@@ -62,7 +62,7 @@ if host_machine.system() == 'darwin'
     macports_prefix = '/opt/local'
     if brew_prefix and fs.is_dir(brew_prefix + '/opt/gettext')
         cargo_env += {'GETTEXT_DIR': brew_prefix + '/opt/gettext'}
-    else if fs.is_dir(macports_prefix)
+    elif fs.is_dir(macports_prefix)
         cargo_env += {'GETTEXT_DIR': macports_prefix}
     else
         warning('Please install `gettext` through Homebrew to enable app localization')
