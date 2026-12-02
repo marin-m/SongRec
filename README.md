@@ -199,18 +199,22 @@ sudo xbps-install base-devel blueprint-compiler alsa-lib-devel pipewire-devel \
 
 ### Compiling the project
 
-This will compile and run the projet:
+This will compile and install the project, without the translations (read about using `meson` below to have the translations):
 
 ```bash
 # For the stable release:
-# On Linux:
+# On Linux:
 cargo install songrec --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
-# On Windows:
+# On Windows:
 cargo install songrec --no-default-features -F gui,ffmpeg
 # On macOS:
 GETTEXT_DIR=/opt/homebrew cargo install songrec --no-default-features -F gui,ffmpeg
 songrec
+```
 
+This will compile the project and set up a development environment:
+
+```bash
 # For the Github tree:
 git clone https://github.com/marin-m/SongRec
 cd SongRec

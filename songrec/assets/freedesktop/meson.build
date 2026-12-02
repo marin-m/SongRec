@@ -8,7 +8,7 @@ i18n.merge_file(
     input: 're.fossplant.songrec.desktop',
     output: 're.fossplant.songrec.desktop',
     type: 'desktop',
-    po_dir: meson.project_source_root() / 'translations/po',
+    po_dir: meson.project_source_root() / 'translations' / 'po',
     install: true,
     install_dir: share / 'applications',
 )
@@ -17,7 +17,7 @@ appstream_file = i18n.merge_file(
     input: 're.fossplant.songrec.metainfo.xml',
     output: 're.fossplant.songrec.metainfo.xml',
     type: 'xml',
-    po_dir: meson.project_source_root() / 'translations/po',
+    po_dir: meson.project_source_root() / 'translations' / 'po',
     install: true,
     install_dir: share / 'metainfo',
 )

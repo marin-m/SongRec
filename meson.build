@@ -121,10 +121,16 @@ test(
 ## RESOURCES ##
 ###############
 
-subdir('packaging')
+subdir('songrec' / 'assets' / 'freedesktop')
+
+install_subdir('songrec' / 'assets' / 'icons', install_dir: share)
+
+if get_option('manpages').enabled()
+    subdir('packaging' / 'xtask-mangen')
+endif
 
 install_subdir(
-    'translations/locale',
+    'translations' / 'locale',
     install_dir: get_option('localedir'),
     strip_directory: true
 )

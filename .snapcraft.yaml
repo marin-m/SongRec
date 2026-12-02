@@ -105,7 +105,7 @@ parts:
 
   alsa-mixin:
     plugin: dump
-    source: packaging/rootfs-snap/
+    source: packaging/snap/rootfs/
     source-type: local
 
     stage-packages:
