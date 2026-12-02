@@ -171,14 +171,14 @@ MacPorts (macOS, legacy):
 sudo port install libadwaita blueprint-compiler gtk4 libsoup ffmpeg gmake cctools +xcode
 # Note: always install/use gettext from brew, cf.: https://github.com/gettext-rs/gettext-rs/issues/140
 brew install gettext
-export GETTEXT_DIR="$(brew --prefix)/opt/gettext"
+export GETTEXT_DIR="$(brew --prefix gettext)"
 ```
 
 Homebrew (macOS 14+):
 
 ```bash
 brew install libadwaita blueprint-compiler gtk4 libsoup ffmpeg gettext
-export GETTEXT_DIR="$(brew --prefix)/opt/gettext"
+export GETTEXT_DIR="$(brew --prefix gettext)"
 ```
 
 Void Linux (libressl):
@@ -208,7 +208,7 @@ cargo install songrec --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
 # On Windows:
 cargo install songrec --no-default-features -F gui,ffmpeg
 # On macOS:
-GETTEXT_DIR="$(brew --prefix)/opt/gettext" cargo install songrec --no-default-features -F gui,ffmpeg
+GETTEXT_DIR="$(brew --prefix gettext)" cargo install songrec --no-default-features -F gui,ffmpeg
 songrec
 ```
 
@@ -224,7 +224,7 @@ cargo run --release --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
 # On Windows:
 cargo run --release --no-default-features -F gui,ffmpeg
 # On macOS:
-GETTEXT_DIR="$(brew --prefix)/opt/gettext" cargo run --release --no-default-features -F gui,ffmpeg
+GETTEXT_DIR="$(brew --prefix gettext)" cargo run --release --no-default-features -F gui,ffmpeg
 ```
 
 Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
