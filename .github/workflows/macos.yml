@@ -20,6 +20,8 @@ jobs:
         run: brew install libadwaita blueprint-compiler gtk4 libsoup ffmpeg gettext meson
       - name: Build binaries
         run: meson setup build && meson install -C build
+      - name: Run tests
+        run: meson test -C build --print-errorlogs
       - name: Cache
         uses: actions/cache@v5
         with:
