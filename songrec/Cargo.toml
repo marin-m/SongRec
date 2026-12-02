@@ -11,6 +11,7 @@ version = "0.8.3"
 rust-version = "1.92"
 authors = ["marin-m"]
 edition = "2024"
+default-run = "songrec"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

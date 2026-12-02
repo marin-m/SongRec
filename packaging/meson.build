@@ -8,5 +8,3 @@ if get_option('manpages').enabled()
     subdir('xtask-mangen')
 endif
 
-# meson.add_dist_script('meson-helper/meson-dist-vendor.sh')
-

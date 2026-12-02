@@ -1,32 +1,7 @@
 cargo_bin = find_program('cargo')
 
-bindir = get_option('bindir')
-
-cargo_env = {
-  'CARGO_HOME': meson.project_build_root() / 'cargo',
-  'LOCALEDIR': get_option('prefix') / get_option('localedir'),
-  'RUST_BACKTRACE': 'full'
-}
-
-target_dir = meson.project_build_root() / 'target'
 linguas_path = meson.project_source_root() / 'translations' / 'po' / 'LINGUAS'
-manifest = meson.project_source_root() / 'packaging' / 'xtask-mangen' / 'Cargo.toml'
 share = get_option('datadir')
-
-options = []
-if get_option('gui').enabled()
-    options += ['gui']
-endif
-
-feature_list = ','.join(options)
-
-cargo_options = [
-  '--target-dir', target_dir,
-  '--release',
-  '--manifest-path', manifest,
-  '--no-default-features',
-  '--features', feature_list
-]
 
 manpages = [
     'songrec.1',
@@ -42,14 +17,13 @@ manpages = [
 
 custom_target(
     'xtask-mangen',
-    build_by_default: true,
-    build_always_stale: true,
+    depends: cargo_build,
     output: manpages,
     console: true,
     env: cargo_env + {'LANGUAGE': 'en'},
     command: [
         cargo_bin,
-        'run',
+        'xtask-mangen',
         cargo_options,
         '--',
         '@OUTDIR@'
@@ -66,15 +40,14 @@ linguas = fs.read(linguas_path).strip().split()
 foreach lang : linguas
     custom_target(
         'xtask-mangen-' + lang,
-        build_by_default: true,
-        build_always_stale: true,
+        depends: cargo_build,
         build_subdir: lang,
         output: manpages,
         console: true,
         env: cargo_env + {'LANGUAGE': lang},
         command: [
             cargo_bin,
-            'run',
+            'xtask-mangen',
             cargo_options,
             '--',
             '@OUTDIR@'

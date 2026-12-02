@@ -41,7 +41,72 @@ endif
 ## SOURCE ##
 ############
 
-subdir('songrec')
+cargo_bin = find_program('cargo')
+
+bindir = get_option('bindir')
+
+cargo_env = {
+  'CARGO_HOME': meson.project_build_root() / 'cargo',
+  'LOCALEDIR': get_option('prefix') / get_option('localedir'),
+  'RUST_BACKTRACE': 'full'
+}
+
+target_dir = meson.project_build_root() / 'target'
+manifest = meson.project_source_root() / 'Cargo.toml'
+
+options = []
+if get_option('gui').enabled()
+    options += ['gui']
+endif
+if get_option('ffmpeg').enabled()
+    options += ['ffmpeg']
+endif
+if host_machine.system() == 'linux'
+    options += ['pulse', 'mpris']
+    if get_option('pipewire').enabled()
+        options += ['pipewire']
+    endif
+endif
+
+feature_list = ','.join(options)
+
+cargo_options = [
+  '--target-dir', target_dir,
+  '--release',
+  '--manifest-path', manifest,
+  '--no-default-features',
+  '--features', feature_list
+]
+
+cargo_build = custom_target(
+    'cargo-build',
+    build_subdir: 'target' / 'release',
+    output: ['songrec', 'xtask-mangen'],
+    install: true,
+    install_dir: [bindir, false],
+    depfile: '@OUTPUT@.d',
+    console: true,
+    env: cargo_env,
+    command: [
+        cargo_bin,
+        'build',
+        cargo_options,
+    ],
+)
+
+test(
+    'cargo-test',
+    cargo_bin,
+    args: [
+        'test',
+        cargo_options,
+    ],
+    protocol: 'rust',
+    env: cargo_env,
+    is_parallel: false,
+    timeout: 1800,
+)
+
 
 ###############
 ## RESOURCES ##
