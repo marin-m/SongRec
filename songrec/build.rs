@@ -8,7 +8,8 @@ fn main() {
     // Regenerate the .pot translation file from the source
     // tree (.po and .mo files ill be handled by Weblate)
 
-    if !std::process::Command::new("../translations/update_pot.sh")
+    if !std::process::Command::new("bash")
+        .arg("../translations/update_pot.sh")
         .status()
         .unwrap()
         .success()
