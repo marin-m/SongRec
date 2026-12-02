@@ -38,6 +38,7 @@ parts:
     meson-parameters:
       - "--prefix=/usr"
       - "-Dpipewire=disabled"
+      - "-Dmanpages=disabled"
 
     build-packages:
       - meson

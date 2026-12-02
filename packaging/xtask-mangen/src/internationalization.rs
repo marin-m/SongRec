@@ -41,7 +41,6 @@ fn find_translations_directory(current_exe: &Path) -> Option<PathBuf> {
 ///   of the source tree)
 /// - "../../.." (assuming an extra layer of indirection
 ///   in case of `meson build`)
-/// - "../../../.." (assuming we lie in "packaging/xtask-mangen/target/debug")
 fn translations_directory_candidates(current_exe: &Path) -> Vec<PathBuf> {
     let Some(binary_dir) = current_exe.parent() else {
         return Vec::new();
@@ -52,14 +51,6 @@ fn translations_directory_candidates(current_exe: &Path) -> Vec<PathBuf> {
     }
     if let Some(source_root) = binary_dir
         .parent()
-        .and_then(Path::parent)
-        .and_then(Path::parent)
-    {
-        candidates.push(source_root.join("translations").join("locale"));
-    }
-    if let Some(source_root) = binary_dir
-        .parent()
-        .and_then(Path::parent)
         .and_then(Path::parent)
         .and_then(Path::parent)
     {

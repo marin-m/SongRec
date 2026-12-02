@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 
 # Update .po templates based on .pot
 
-for locale in $(cat translations/po/LINGUAS); do
+for locale in $(cat po/LINGUAS); do
     msgmerge --no-fuzzy-matching \
         --update po/${locale}.po \
         songrec.pot

@@ -15,7 +15,7 @@ Features:
 
 <p align="center"><a href="https://flathub.org/en/apps/re.fossplant.songrec"><img src="packaging/flathub_badge_black.svg?raw=true"></a></p>
 
-A (command-line only) [Python version](python-version), which I made before rewriting in Rust for performance, is also available for demonstration purposes. It supports file recognition only.
+A (command-line only) [Python version](songrec-python), which I made before rewriting in Rust for performance, is also available for demonstration purposes. It supports file recognition only.
 
 ## How it works
 
@@ -201,6 +201,7 @@ sudo xbps-install base-devel blueprint-compiler alsa-lib-devel pipewire-devel \
 This will compile and run the projet:
 
 ```bash
+cd SongRec/songrec
 # For the stable release:
 # On Linux:
 cargo install songrec --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
@@ -209,9 +210,10 @@ cargo install songrec --no-default-features -F gui,ffmpeg
 songrec
 
 # For the Github tree:
-git clone https://github.com/marin-m/songrec
-cd songrec
+git clone https://github.com/marin-m/SongRec
+cd SongRec
 cp -a .github/hooks/* .git/hooks/ # Or (less secure): git config core.hooksPath .github/hooks
+cd songrec
 # On Linux:
 cargo run --release --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
 # On macOS or Windows:
@@ -221,15 +223,18 @@ cargo run --release --no-default-features -F gui,ffmpeg
 
 Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
 
-If you need SongRec in `/usr/local`, this will compile and install the project (including translations, manpages, desktop file and internationalized AppStream file):
+If you need SongRec in `/usr/local`, this will compile and install the project (including translations, internationalized manpages, desktop file and AppStream file):
 
 ```bash
-git clone https://github.com/marin-m/songrec
-cd songrec
+git clone https://github.com/marin-m/SongRec
+cd SongRec
 
 meson setup build
 meson compile -C build
 sudo meson install -C build
+
+# If need to uninstall:
+sudo ninja uninstall -C build
 ```
 
 ### Building the Snap package
@@ -237,8 +242,8 @@ sudo meson install -C build
 When building the Snap package locally, be sure to connect the `:audio-record` interface manually so that the application works:
 
 ```bash
-git clone https://github.com/marin-m/songrec
-cd songrec
+git clone https://github.com/marin-m/SongRec
+cd SongRec
 snapcraft pack
 sudo snap remove --purge songrec
 sudo snap install --dangerous songrec_*.snap

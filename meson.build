@@ -41,7 +41,7 @@ endif
 ## SOURCE ##
 ############
 
-subdir('src')
+subdir('songrec')
 
 ###############
 ## RESOURCES ##

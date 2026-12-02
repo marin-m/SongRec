@@ -12,9 +12,9 @@ cd "$(dirname "$0")/.."
 # Regenerate the base ".pot" (translation template) file
 
 xgettext --c++ -kgettext -kpgettext --from-code utf-8 -o translations/songrec.pot.new \
-    src/*.rs src/core/audio_controllers/*.rs src/core/*.rs \
-    src/core/fingerprinting/*.rs src/gui/*.rs src/gui/*/*.rs src/plugins/*.rs \
-    src/utils/*.rs \
+    songrec/src/*.rs songrec/src/core/audio_controllers/*.rs songrec/src/core/*.rs \
+    songrec/src/core/fingerprinting/*.rs songrec/src/gui/*.rs songrec/src/gui/*/*.rs \
+    songrec/src/plugins/*.rs songrec/src/utils/*.rs \
 
 xgettext --join-existing -L desktop -o translations/songrec.pot.new \
     -k -kComment -kKeywords \
@@ -22,7 +22,7 @@ xgettext --join-existing -L desktop -o translations/songrec.pot.new \
 
 xgettext --join-existing --from-code=UTF-8 --add-comments \
     --keyword=_ --keyword=C_:1c,2 -o translations/songrec.pot.new \
-    src/gui/*.blp
+    songrec/src/gui/*.blp
 
 xgettext --join-existing --its translations/songrec.its -o translations/songrec.pot.new \
     packaging/freedesktop/re.fossplant.songrec.metainfo.xml

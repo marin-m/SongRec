@@ -2539,7 +2539,6 @@ dependencies = [
  "byteorder",
  "chrono",
  "clap",
- "clap_mangen",
  "cpal",
  "crc32fast",
  "csv",
@@ -3427,6 +3426,16 @@ name = "xdg"
 version = "2.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "213b7324336b53d2414b2db8537e56544d981803139155afa84f76eeebb7a546"
+
+[[package]]
+name = "xtask-mangen"
+version = "0.8.3"
+dependencies = [
+ "clap",
+ "clap_mangen",
+ "gettext-rs",
+ "gettext-sys",
+]
 
 [[package]]
 name = "zbus"

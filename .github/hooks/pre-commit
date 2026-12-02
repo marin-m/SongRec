@@ -35,7 +35,7 @@ if [ "$?" -ne "0" ]; then
 	run appstreamcli validate "${METAINFO}"
 fi
 
-git diff --cached --quiet "src/" "build.rs"
+git diff --cached --quiet "songrec/src/" "songrec/build.rs"
 if [ "$?" -ne "0" ]; then
 	run cargo fmt
 fi
