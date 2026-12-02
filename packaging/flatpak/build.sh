@@ -14,6 +14,6 @@ flatpak install flathub org.freedesktop.Sdk.Extension.rust-stable//25.08 --user 
 flatpak install flathub org.freedesktop.Sdk.Extension.llvm22//25.08 --user -y
 
 # Build the Flathub package
-rm -rf target/ # Don't copy all the planet into the Flatpak build dir
+rm -rf build/ target/ # Don't copy all the planet into the Flatpak build dir
 rm -rf repo/
 PKG_CONFIG_PATH=/usr/lib/x86_64-linux-gnu/pkgconfig/ flatpak-builder --install repo packaging/flatpak/re.fossplant.songrec.yaml --user -y
