@@ -16,7 +16,7 @@ fn main() {
         .success()
     {
         println!(
-            "cargo:warning=Running \"./translations/update_pot.sh\" \
+            "cargo:warning=Running \"../translations/update_pot.sh\" \
 did not succeed, please think about running it yourself in order to \
 troubleshoot the error"
         );
