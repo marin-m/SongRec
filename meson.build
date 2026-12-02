@@ -53,11 +53,7 @@ cargo_env = {
 }
 
 if host_machine.system() == 'darwin'
-    if fs.is_dir('/opt/homebrew')
-        cargo_env += {'GETTEXT_DIR': '/opt/homebrew'}
-    else
-        warning('Please install `gettext` through Homebrew to enable app localization')
-    endif
+    cargo_env += {'GETTEXT_DIR': '/opt/homebrew'}
 endif
 
 target_dir = meson.project_build_root() / 'target'
