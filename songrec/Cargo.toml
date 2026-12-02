@@ -4,13 +4,13 @@ license = "GPL-3.0+"
 description = "An open-source Shazam client for Linux, written in Rust."
 homepage = "https://songrec.fossplant.re/"
 repository = "https://github.com/marin-m/SongRec"
-readme = "README.md"
 keywords = ["shazam", "audio", "audio-fingerprinting"]
 categories = ["multimedia::audio", "command-line-utilities"]
 version = "0.8.3"
 rust-version = "1.92"
 authors = ["marin-m"]
 edition = "2024"
+readme = "../README.md"
 default-run = "songrec"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
