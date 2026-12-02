@@ -1,3 +1,12 @@
+songrec (0.8.4) bionic; urgency=low
+
+  * Use Cargo workspaces in order to separate the SongRec code proper from packaging scripts
+  * Fix building the app on macOS with Meson
+  * Move SongRec build assets to a dedicated directory
+  * Update Czech translation thanks to @Fjuro
+
+ -- Marin <marin-m@users.noreply.github.com>  Wed, 2 Dec 2026 14:03:02 +0100
+
 songrec (0.8.3+1) bionic; urgency=low
 
   * Prevent PulseAudio-related errors to have CI tests fail

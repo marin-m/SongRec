@@ -2529,7 +2529,7 @@ dependencies = [
 
 [[package]]
 name = "songrec"
-version = "0.8.3"
+version = "0.8.4"
 dependencies = [
  "app_dirs",
  "ashpd",
@@ -3429,7 +3429,7 @@ checksum = "213b7324336b53d2414b2db8537e56544d981803139155afa84f76eeebb7a546"
 
 [[package]]
 name = "xtask-mangen"
-version = "0.8.3"
+version = "0.8.4"
 dependencies = [
  "clap",
  "clap_mangen",

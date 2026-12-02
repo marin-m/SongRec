@@ -58,6 +58,16 @@ https://hughsie.github.io/oars/index.html
 -->
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.8.4" date="2026-12-02">
+      <description>
+        <ul>
+          <li>Use Cargo workspaces in order to separate the SongRec code proper from packaging scripts</li>
+          <li>Fix building the app on macOS with Meson</li>
+          <li>Move SongRec build assets to a dedicated directory</li>
+          <li>Update Czech translation thanks to @Fjuro</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.3" date="2026-11-26">
       <description>
         <ul>
