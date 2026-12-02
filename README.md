@@ -201,7 +201,6 @@ sudo xbps-install base-devel blueprint-compiler alsa-lib-devel pipewire-devel \
 This will compile and run the projet:
 
 ```bash
-cd SongRec/songrec
 # For the stable release:
 # On Linux:
 cargo install songrec --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
