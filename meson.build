@@ -56,11 +56,9 @@ if host_machine.system() == 'darwin'
     brew = find_program('brew', required: false)
     if brew.found()
         brew_prefix = run_command('brew', '--prefix', check: true).stdout().strip()
-    else
-        brew_prefix = false
     endif
     macports_prefix = '/opt/local'
-    if brew_prefix and fs.is_dir(brew_prefix + '/opt/gettext')
+    if brew.found() and fs.is_dir(brew_prefix + '/opt/gettext')
         cargo_env += {'GETTEXT_DIR': brew_prefix + '/opt/gettext'}
     elif fs.is_dir(macports_prefix)
         cargo_env += {'GETTEXT_DIR': macports_prefix}
