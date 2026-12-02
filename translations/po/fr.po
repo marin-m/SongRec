@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:03+0100\n"
+"POT-Creation-Date: 2026-12-02 12:28+0100\n"
 "PO-Revision-Date: 2026-11-15 10:07+0000\n"
 "Last-Translator: Marin <25437947+marin-m@users.noreply.github.com>\n"
 "Language-Team: French <https://weblate.fossplant.re/projects/songrec/songrec/"
@@ -218,8 +218,10 @@ msgid "Audio error: No input device available"
 msgstr "Erreur audio : pas de périphérique d'entrée disponible"
 
 #: songrec/src/core/preferences.rs:76 songrec/src/core/preferences.rs:102
-#: songrec/src/gui/main_window.rs:324 songrec/src/gui/interface.blp:124
-#: songrec/src/gui/interface.blp:620 songrec/src/gui/interface.blp:670
+#: songrec/src/gui/main_window.rs:324
+#: songrec/assets/blueprint/interface.blp:124
+#: songrec/assets/blueprint/interface.blp:620
+#: songrec/assets/blueprint/interface.blp:670
 msgid "Search on YouTube"
 msgstr "Rechercher sur YouTube"
 
@@ -339,109 +341,114 @@ msgstr "Un client Shazam open-source pour Linux, écrit en Rust"
 msgid "Rust;GTK;Shazam;Client;Audio;Song;Recognition;Fingerprinting;"
 msgstr "Rust;GTK;Shazam;Client;Audio;Chanson;Morceau;Reconnaissance;Fingerprinting;"
 
-#: songrec/src/gui/interface.blp:27
+#: songrec/assets/blueprint/interface.blp:27
 msgid "Recognize songs"
 msgstr "Reconnaître un morceau"
 
-#: songrec/src/gui/interface.blp:33
+#: songrec/assets/blueprint/interface.blp:33
 msgid "Recognize from file"
 msgstr "Reconnaître depuis un fichier"
 
-#: songrec/src/gui/interface.blp:40
+#: songrec/assets/blueprint/interface.blp:40
 msgid "Pick a file..."
 msgstr "Sélectionner..."
 
-#: songrec/src/gui/interface.blp:62
+#: songrec/assets/blueprint/interface.blp:62
 msgid "Recognize from microphone"
 msgstr "Reconnaître depuis le microphone"
 
-#: songrec/src/gui/interface.blp:70
+#: songrec/assets/blueprint/interface.blp:70
 msgid "Recognize from my speakers"
 msgstr "Reconnaître depuis les haut-parleurs"
 
-#: songrec/src/gui/interface.blp:77
+#: songrec/assets/blueprint/interface.blp:77
 msgid "Shazam servers are not reachable, are you connected?"
 msgstr "Les serveurs de Shazam sont injoignables, êtes-vous connecté ?"
 
-#: songrec/src/gui/interface.blp:84
+#: songrec/assets/blueprint/interface.blp:84
 msgid "ERROR: Your IP has been rate-limited"
 msgstr "ERREUR : Votre adresse IP fait l'objet d'une rate-limit"
 
-#: songrec/src/gui/interface.blp:91
+#: songrec/assets/blueprint/interface.blp:91
 msgid "Recognition results"
 msgstr "Chanson identifiée"
 
-#: songrec/src/gui/interface.blp:131
+#: songrec/assets/blueprint/interface.blp:131
 msgid "Search..."
 msgstr "Rechercher..."
 
-#: songrec/src/gui/interface.blp:147
+#: songrec/assets/blueprint/interface.blp:147
 msgid "Refresh available devices"
 msgstr "Actualiser les périphériques disponibles"
 
-#: songrec/src/gui/interface.blp:150
+#: songrec/assets/blueprint/interface.blp:150
 msgid "Audio input"
 msgstr "Entrée sonore"
 
-#: songrec/src/gui/interface.blp:166
+#: songrec/assets/blueprint/interface.blp:166
 msgid "Device"
 msgstr "Périphérique"
 
-#: songrec/src/gui/interface.blp:183
+#: songrec/assets/blueprint/interface.blp:183
 msgid "Volume:"
 msgstr "Volume :"
 
-#: songrec/src/gui/interface.blp:199
+#: songrec/assets/blueprint/interface.blp:199
 msgid "History options..."
 msgstr "Options de l'historique..."
 
-#: songrec/src/gui/interface.blp:202
+#: songrec/assets/blueprint/interface.blp:202
 msgid "Recognition history"
 msgstr "Historique de la reconnaissance"
 
-#: songrec/src/gui/interface.blp:231 songrec/src/gui/interface.blp:338
+#: songrec/assets/blueprint/interface.blp:231
+#: songrec/assets/blueprint/interface.blp:338
 msgid "Song name"
 msgstr "Nom de la chanson"
 
-#: songrec/src/gui/interface.blp:242 songrec/src/gui/interface.blp:349
+#: songrec/assets/blueprint/interface.blp:242
+#: songrec/assets/blueprint/interface.blp:349
 msgid "Album"
 msgstr "Album"
 
-#: songrec/src/gui/interface.blp:255 songrec/src/gui/interface.blp:362
+#: songrec/assets/blueprint/interface.blp:255
+#: songrec/assets/blueprint/interface.blp:362
 msgid "Recognition date"
 msgstr "Date de reconnaissance"
 
-#: songrec/src/gui/interface.blp:270
+#: songrec/assets/blueprint/interface.blp:270
 msgid "View favorites"
 msgstr "Voir les favoris"
 
-#: songrec/src/gui/interface.blp:290
+#: songrec/assets/blueprint/interface.blp:290
 msgid "Application menu"
 msgstr "Menu de l'application"
 
-#: songrec/src/gui/interface.blp:377 songrec/src/gui/interface.blp:572
+#: songrec/assets/blueprint/interface.blp:377
+#: songrec/assets/blueprint/interface.blp:572
 msgid "Export to CSV"
 msgstr "Exporter au format CSV"
 
-#: songrec/src/gui/interface.blp:384
+#: songrec/assets/blueprint/interface.blp:384
 msgid "Favorites"
 msgstr "Mes favoris"
 
-#: songrec/src/gui/interface.blp:391
+#: songrec/assets/blueprint/interface.blp:391
 msgid "General preferences"
 msgstr "Préférences générales"
 
-#: songrec/src/gui/interface.blp:395
+#: songrec/assets/blueprint/interface.blp:395
 msgid "Notify when a new song is recognized or network error is encountered"
 msgstr ""
 "Notifier lorsqu'une nouvelle chanson est reconnue ou une erreur réseau est "
 "rencontrée"
 
-#: songrec/src/gui/interface.blp:396 songrec/src/gui/interface.blp:527
+#: songrec/assets/blueprint/interface.blp:396
+#: songrec/assets/blueprint/interface.blp:527
 msgid "Show notifications"
 msgstr "Afficher les notifications"
 
-#: songrec/src/gui/interface.blp:402
+#: songrec/assets/blueprint/interface.blp:402
 msgid ""
 "Bump a song to the top of the history list and remove the former entry when "
 "the same song is detected multiple times"
@@ -449,21 +456,21 @@ msgstr ""
 "Faire remonter une chanson en haut de l'historique et enlever les autres "
 "entrées quand une chanson est détectée plusieurs fois"
 
-#: songrec/src/gui/interface.blp:404
+#: songrec/assets/blueprint/interface.blp:404
 msgid "No duplicates in history"
 msgstr "Empêcher les doublons dans l'historique"
 
-#: songrec/src/gui/interface.blp:409
+#: songrec/assets/blueprint/interface.blp:409
 msgid "Remember window dimensions and maximized state across restarts"
 msgstr ""
 "Se souvenir des dimensions et de l'état de maximisation de la fenêtre lors "
 "du redémarrage"
 
-#: songrec/src/gui/interface.blp:410
+#: songrec/assets/blueprint/interface.blp:410
 msgid "Remember window size"
 msgstr "Retenir la taille de la fenêtre"
 
-#: songrec/src/gui/interface.blp:417
+#: songrec/assets/blueprint/interface.blp:417
 msgid ""
 "MPRIS will display information about recognized songs in places like the "
 "GNOME or KDE control panel"
@@ -471,15 +478,15 @@ msgstr ""
 "MPRIS va afficher des informations à propos des chansons reconnues à des "
 "endroits comme le panneau de contrôle KDE ou GNOME"
 
-#: songrec/src/gui/interface.blp:419
+#: songrec/assets/blueprint/interface.blp:419
 msgid "Enable MPRIS"
 msgstr "Activer MPRIS"
 
-#: songrec/src/gui/interface.blp:425
+#: songrec/assets/blueprint/interface.blp:425
 msgid "Background settings"
 msgstr "Paramètres d'arrière-plan"
 
-#: songrec/src/gui/interface.blp:431
+#: songrec/assets/blueprint/interface.blp:431
 msgid ""
 "When closing the window, minimize to background (as visible under the system "
 "menu on GNOME) instead of closing the app."
@@ -487,11 +494,11 @@ msgstr ""
 "Lorsque la fenêtre est fermée, minimiser l'application (qui sera visible au "
 "sein du menu système de GNOME) au lieu fermer l'application."
 
-#: songrec/src/gui/interface.blp:433
+#: songrec/assets/blueprint/interface.blp:433
 msgid "Minimize to background"
 msgstr "Minimiser en arrière-plan"
 
-#: songrec/src/gui/interface.blp:440
+#: songrec/assets/blueprint/interface.blp:440
 msgid ""
 "When closing the window, minimize to system tray using KSNI instead of "
 "closing the app. Please note that you may have to increase the \"request "
@@ -504,129 +511,133 @@ msgstr ""
 "SongRec fonctionne en arrière-plain afin de réduire les risques de rate-"
 "limit."
 
-#: songrec/src/gui/interface.blp:442
+#: songrec/assets/blueprint/interface.blp:442
 msgid "Minimize to system tray"
 msgstr "Minimiser dans la zone de notifications"
 
-#: songrec/src/gui/interface.blp:447
+#: songrec/assets/blueprint/interface.blp:447
 msgid "Launch SongRec automatically when launching your desktop session."
 msgstr ""
 "Lancer SongRec automatiquement au démarrage de votre session de bureau."
 
-#: songrec/src/gui/interface.blp:448
+#: songrec/assets/blueprint/interface.blp:448
 msgid "Launch at startup"
 msgstr "Lancer au démarrage"
 
-#: songrec/src/gui/interface.blp:454
+#: songrec/assets/blueprint/interface.blp:454
 msgid "Launch the app minimized at startup."
 msgstr "Lancer l'application minimisée au démarrage."
 
-#: songrec/src/gui/interface.blp:455
+#: songrec/assets/blueprint/interface.blp:455
 msgid "Start minimized"
 msgstr "Lancer minimisée"
 
-#: songrec/src/gui/interface.blp:461
+#: songrec/assets/blueprint/interface.blp:461
 msgid "Network preferences"
 msgstr "Préférences réseau"
 
-#: songrec/src/gui/interface.blp:477
+#: songrec/assets/blueprint/interface.blp:477
 msgid "By default 8, increase if you are rate-limited"
 msgstr "Par défaut 8, augmenter en cas de rate-limit"
 
-#: songrec/src/gui/interface.blp:478
+#: songrec/assets/blueprint/interface.blp:478
 msgid "Shazam interval between requests in seconds"
 msgstr "Intervalle en secondes entre les requêtes vers Shazam"
 
-#: songrec/src/gui/interface.blp:484
+#: songrec/assets/blueprint/interface.blp:484
 msgid "Search preferences"
 msgstr "Préférences de recherche"
 
-#: songrec/src/gui/interface.blp:487
+#: songrec/assets/blueprint/interface.blp:487
 msgid "Custom search engine action"
 msgstr "Action de recherche personnalisée"
 
-#: songrec/src/gui/interface.blp:492
+#: songrec/assets/blueprint/interface.blp:492
 msgid "Custom search engine URL"
 msgstr "URL de recherche personnalisée"
 
-#: songrec/src/gui/interface.blp:503
+#: songrec/assets/blueprint/interface.blp:503
 msgid "Settings"
 msgstr "Paramètres"
 
-#: songrec/src/gui/interface.blp:532
+#: songrec/assets/blueprint/interface.blp:532
 msgid "_Preferences..."
 msgstr "_Préférences..."
 
-#: songrec/src/gui/interface.blp:539
+#: songrec/assets/blueprint/interface.blp:539
 msgid "_Keyboard Shortcuts"
 msgstr "_Raccourcis clavier"
 
-#: songrec/src/gui/interface.blp:544
+#: songrec/assets/blueprint/interface.blp:544
 msgid "About..."
 msgstr "À propos..."
 
-#: songrec/src/gui/interface.blp:577
+#: songrec/assets/blueprint/interface.blp:577
 msgid "Delete history"
 msgstr "Supprimer l'historique"
 
-#: songrec/src/gui/interface.blp:582
+#: songrec/assets/blueprint/interface.blp:582
 msgid "Select a file to recognize"
 msgstr "Sélectionner un fichier à reconnaître"
 
-#: songrec/src/gui/interface.blp:594 songrec/src/gui/interface.blp:644
+#: songrec/assets/blueprint/interface.blp:594
+#: songrec/assets/blueprint/interface.blp:644
 msgid "Copy artist and track"
 msgstr "Copier l'artiste et le morceau"
 
-#: songrec/src/gui/interface.blp:600 songrec/src/gui/interface.blp:650
+#: songrec/assets/blueprint/interface.blp:600
+#: songrec/assets/blueprint/interface.blp:650
 msgid "Copy artist"
 msgstr "Copier l'artiste"
 
-#: songrec/src/gui/interface.blp:606 songrec/src/gui/interface.blp:656
+#: songrec/assets/blueprint/interface.blp:606
+#: songrec/assets/blueprint/interface.blp:656
 msgid "Copy track name"
 msgstr "Copier le nom du morceau"
 
-#: songrec/src/gui/interface.blp:612 songrec/src/gui/interface.blp:662
+#: songrec/assets/blueprint/interface.blp:612
+#: songrec/assets/blueprint/interface.blp:662
 msgid "Copy album"
 msgstr "Copier l'album"
 
-#: songrec/src/gui/interface.blp:628
+#: songrec/assets/blueprint/interface.blp:628
 msgid "Delete from History"
 msgstr "Supprimer de l'historique"
 
-#: songrec/src/gui/interface.blp:634
+#: songrec/assets/blueprint/interface.blp:634
 msgid "Add to Favorites"
 msgstr "Ajouter aux favoris"
 
-#: songrec/src/gui/interface.blp:678
+#: songrec/assets/blueprint/interface.blp:678
 msgid "Remove from Favorites"
 msgstr "Supprimer des favoris"
 
-#: songrec/src/gui/shortcuts-dialog.blp:6
+#: songrec/assets/blueprint/shortcuts-dialog.blp:6
 msgctxt "General section in the Shortcuts window"
 msgid "General"
 msgstr "Général"
 
-#: songrec/src/gui/shortcuts-dialog.blp:10
+#: songrec/assets/blueprint/shortcuts-dialog.blp:10
 msgctxt "In the shortcuts window"
 msgid "Close the application"
 msgstr "Fermer l'application"
 
-#: songrec/src/gui/shortcuts-dialog.blp:15
+#: songrec/assets/blueprint/shortcuts-dialog.blp:15
 msgctxt "In the shortcuts window"
 msgid "Recognize from a file"
 msgstr "Reconnaître à partir d'un fichier"
 
-#: songrec/src/gui/shortcuts-dialog.blp:20
+#: songrec/assets/blueprint/shortcuts-dialog.blp:20
 msgctxt "In the shortcuts window"
 msgid "Show preferences"
 msgstr "Afficher les préférences"
 
-#: songrec/src/gui/shortcuts-dialog.blp:25
+#: songrec/assets/blueprint/shortcuts-dialog.blp:25
 msgctxt "In the shortcuts window"
 msgid "Display shortcuts"
 msgstr "Afficher les raccourcis clavier"
 
-#: songrec/src/gui/shortcuts-dialog.blp:30
+#: songrec/assets/blueprint/shortcuts-dialog.blp:30
 msgctxt "In the shortcuts window"
 msgid "Show menu"
 msgstr "Afficher le menu"
