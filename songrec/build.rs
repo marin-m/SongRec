@@ -3,13 +3,11 @@ use std::io::prelude::*;
 fn main() {
     // Lint source code
 
-    #[cfg(unix)]
     std::process::Command::new("cargo").arg("fmt").status().ok();
 
     // Regenerate the .pot translation file from the source
     // tree (.po and .mo files ill be handled by Weblate)
 
-    #[cfg(unix)]
     if !std::process::Command::new("../translations/update_pot.sh")
         .status()
         .unwrap()
@@ -25,7 +23,6 @@ troubleshoot the error"
     // Regenerate GTK Builder .ui files from
     // GNOME Builder .blp files
 
-    #[cfg(unix)]
     if let Ok(output) = std::process::Command::new("blueprint-compiler")
         .current_dir("src/gui")
         .args([
@@ -45,7 +42,6 @@ troubleshoot the error"
         }
     }
 
-    #[cfg(unix)]
     if let Ok(output) = std::process::Command::new("blueprint-compiler")
         .current_dir("src/gui")
         .args([

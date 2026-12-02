@@ -158,8 +158,9 @@ MSYS2 with UCRT64 (Windows 10+):
 ```bash
 A="mingw-w64-ucrt-x86_64-"
 pacman -Sy ${A}git ${A}blueprint-compiler ${A}upx ${A}7zip unzip \
-    grep ${A}sed ${A}gettext-runtime ${A}gcc ${A}libadwaita ${A}adwaita-icon-theme \
-    ${A}glib2 ${A}gtk4 ${A}pkgconf ${A}dbus ${A}openssl ${A}libsoup3 ${A}nsis
+    grep ${A}sed ${A}gettext-runtime gettext ${A}gcc ${A}libadwaita \
+    ${A}glib2 ${A}gtk4 ${A}pkgconf ${A}dbus ${A}openssl ${A}libsoup3 ${A}nsis \
+    ${A}adwaita-icon-theme
 ```
 
 NOTE: macOS is not officially supported. You may have to first install [XQuartz](https://www.xquartz.org/), export the `GSK_RENDERER=cairo` environment variable, and other tricks to have the application working.
