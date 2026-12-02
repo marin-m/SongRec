@@ -1,17 +1,7 @@
 project(
     'songrec',
     'rust',
-    version: run_command(
-        find_program(
-            meson.project_source_root() /
-            'packaging' /
-            'meson-helper' /
-            'meson-cargo-manifest.py'
-        ),
-        'package',
-        'version',
-        check: true,
-    ).stdout(),
+    version: '0.8.4',
     meson_version: '>=1.10',
 )
 
