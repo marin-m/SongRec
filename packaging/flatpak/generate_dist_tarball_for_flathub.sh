@@ -19,7 +19,7 @@ cp -a "${REPO_DIR}" /tmp/dist_dir
 cd /tmp/dist_dir
 
 rm -rf build/ target/ vendor/ .flatpak-builder packaging/flatpak/.flatpak-builder repo
-rm -rf python-version/.ruff_cache python-version/.venv .ruff_cache
+rm -rf songrec-python/.ruff_cache songrec-python/.venv .ruff_cache
 
 
 # Fetch dependency sources to be bundled with the applicaiton

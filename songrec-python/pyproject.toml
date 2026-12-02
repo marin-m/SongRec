@@ -9,8 +9,7 @@ version = "0.1.0"
 authors = [
     {name = "Marin Moulinier"},
 ]
-description = """A partial, pure Python, command-line only version \
-    of SongRec"""
+description = "A partial, pure Python, command-line only version of SongRec"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -33,7 +32,7 @@ license = "GPL-3.0-or-later"
 
 [project.urls]
 Homepage = "https://songrec.fossplant.re/"
-Repository = "https://github.com/marin-m/SongRec/tree/main/python-version"
+Repository = "https://github.com/marin-m/SongRec/tree/main/songrec-python"
 Issues = "https://github.com/marin-m/SongRec/issues"
 
 [project.scripts]

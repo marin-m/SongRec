@@ -26,7 +26,7 @@ for version in resolute stonking tenacious; do
     cd "${temp_dir}/songrec-${PKGVER}${version}"
 
     rm -rf build/ target/ vendor/ .flatpak-builder packaging/flatpak/.flatpak-builder repo
-    rm -rf python-version/.ruff_cache python-version/.venv .ruff_cache
+    rm -rf songrec-python/.ruff_cache songrec-python/.venv .ruff_cache
 
     cargo vendor --locked vendor | sed 's/^directory = ".*"/directory = "vendor"/g' >> .cargo/config.toml
 

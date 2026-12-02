@@ -12,10 +12,10 @@ from os.path import dirname, realpath, join
 SCRIPT_DIR = dirname(realpath(__file__))
 PACKAGING_DIR = dirname(realpath(SCRIPT_DIR))
 ROOT_DIR = dirname(realpath(PACKAGING_DIR))
-CRATE_DIR = join(ROOT_DIR, 'songrec')
+CRATE_DIR = join(ROOT_DIR, "songrec")
 
-with open(join(CRATE_DIR, 'Cargo.toml'), 'rb') as f:
+with open(join(CRATE_DIR, "Cargo.toml"), "rb") as f:
     toml = tomllib.load(f)
     for arg in sys.argv[1:]:
         toml = toml[arg]
-    print(toml, end='')
+    print(toml, end="")
