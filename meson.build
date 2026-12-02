@@ -51,6 +51,10 @@ cargo_env = {
   'RUST_BACKTRACE': 'full'
 }
 
+if host_machine.system() == 'darwin'
+    cargo_env['GETTEXT_DIR'] = '/opt/homebrew'
+endif
+
 target_dir = meson.project_build_root() / 'target'
 manifest = meson.project_source_root() / 'Cargo.toml'
 

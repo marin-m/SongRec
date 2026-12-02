@@ -205,8 +205,10 @@ This will compile and run the projet:
 # For the stable release:
 # On Linux:
 cargo install songrec --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
-# On Windows or macOS:
+# On Windows:
 cargo install songrec --no-default-features -F gui,ffmpeg
+# On macOS:
+GETTEXT_DIR=/opt/homebrew cargo install songrec --no-default-features -F gui,ffmpeg
 songrec
 
 # For the Github tree:
@@ -215,9 +217,10 @@ cd SongRec
 cp -a .github/hooks/* .git/hooks/ # Or (less secure): git config core.hooksPath .github/hooks
 # On Linux:
 cargo run --release --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
-# On macOS or Windows:
+# On Windows:
 cargo run --release --no-default-features -F gui,ffmpeg
-
+# On macOS:
+GETTEXT_DIR=/opt/homebrew cargo run --release --no-default-features -F gui,ffmpeg
 ```
 
 Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
