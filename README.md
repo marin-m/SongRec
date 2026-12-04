@@ -40,23 +40,27 @@ Using apt with PPA (Ubuntu, recommended):
 
 ```bash
 wget -qO- 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6888550b2fc77d09' | sudo tee /etc/apt/trusted.gpg.d/songrec.asc
-sudo apt-add-repository ppa:marin-m/songrec -y -u
-sudo apt install songrec -y
+sudo apt-add-repository -y ppa:marin-m/songrec
+sudo apt install -y songrec
 songrec
 ```
 
 Using Flatpak (all distributions) (NOTE: with Flatpak, the GUI should work fine but some of the CLI features may not be usable due to filesystem sandboxing restrictions):
 
 ```bash
-sudo apt install flatpak -y
-flatpak remote-add --user flathub https://flathub.org/repo/flathub.flatpakrepo --if-not-exists
-flatpak install --user flathub re.fossplant.songrec -y
+sudo apt install -y flatpak
+flatpak remote-add flathub https://flathub.org/repo/flathub.flatpakrepo --if-not-exists
+flatpak install re.fossplant.songrec
 flatpak run re.fossplant.songrec
 ```
 
-Note: It is not mandatory, but if you want to be able to recognize more formats than WAV, OGG, FLAC and MP3, you should ensure that you have the `ffmpeg` package installed.
+Using Homebrew on macOS (experimental):
 
-Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
+```bash
+brew install songrec
+```
+
+Note: It is not mandatory, but if you want to be able to recognize more formats than WAV, OGG, FLAC and MP3, you should ensure that you have the `ffmpeg` package installed.
 
 ## Compilation
 
@@ -211,6 +215,8 @@ cargo install songrec --no-default-features -F gui,ffmpeg
 GETTEXT_DIR="$(brew --prefix gettext)" cargo install songrec --no-default-features -F gui,ffmpeg
 songrec
 ```
+
+Note: You may remove dependencies over GTK+, Pulseaudio/PipeWire's libpulse or DBus MPRIS through editing the `-F` flag passed to `cargo`.
 
 This will compile the project and set up a development environment:
 
