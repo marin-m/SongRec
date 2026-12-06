@@ -167,15 +167,14 @@ pacman -Sy ${A}git ${A}blueprint-compiler ${A}upx ${A}7zip unzip \
     ${A}adwaita-icon-theme
 ```
 
-NOTE: macOS is not officially supported. You may have to first install [XQuartz](https://www.xquartz.org/), export the `GSK_RENDERER=cairo` environment variable, and other tricks to have the application working.
+NOTE: macOS is not officially supported. You may have to first install [XQuartz](https://www.xquartz.org/) - especially on old macOS versions, export the `GSK_RENDERER=cairo` environment variable - especially if displaying the window freezes at startup, and other tricks to have the application working.
 
 MacPorts (macOS, legacy):
 
 ```bash
-sudo port install libadwaita blueprint-compiler gtk4 libsoup ffmpeg gmake cctools +xcode
-# Note: always install/use gettext from brew, cf.: https://github.com/gettext-rs/gettext-rs/issues/140
-brew install gettext
-export GETTEXT_DIR="$(brew --prefix gettext)"
+sudo port install libadwaita blueprint-compiler gtk4 libsoup ffmpeg \
+    gmake cctools gettext +xcode
+export GETTEXT_DIR="/opt/local"
 ```
 
 Homebrew (macOS 14+):
@@ -224,7 +223,7 @@ This will compile the project and set up a development environment:
 # For the Github tree:
 git clone https://github.com/marin-m/SongRec
 cd SongRec
-cp -a .github/hooks/* .git/hooks/ # Or (less secure): git config core.hooksPath .github/hooks
+cp -a .github/hooks/* .git/hooks/
 # On Linux:
 cargo run --release --no-default-features -F gui,ffmpeg,pulse,pipewire,mpris
 # On Windows:
