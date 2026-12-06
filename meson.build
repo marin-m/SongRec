@@ -12,8 +12,11 @@ fs = import('fs')
 ## DEPENDENCIES ##
 ##################
 
-dependency('gtk4', version: '>= 4.14')
-dependency('libadwaita-1', version: '>= 1.8')
+if get_option('gui').enabled()
+    dependency('gtk4', version: '>= 4.14')
+    dependency('libadwaita-1', version: '>= 1.8')
+endif
+
 dependency('libsoup-3.0', version: '>= 3.4')
 
 if host_machine.system() == 'linux'
