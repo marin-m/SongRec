@@ -15,6 +15,7 @@ requires-python = ">=3.14"
 dependencies = [
     "audioop-lts>=0.2.2",
     "click>=8.5.1",
+    "click-default-group>=1.2.4",
     "numpy>=2.4.4",
     "pydub>=0.25.1",
     "pygobject>=3.58.2",
@@ -38,6 +39,7 @@ Repository = "https://github.com/marin-m/SongRec/tree/main/songrec-python"
 Issues = "https://github.com/marin-m/SongRec/issues"
 
 [project.scripts]
+songrec-python = "songrec.main:songrec"
 songrec-audio-file-to-fingerprint = "songrec.utils.audio_file_to_fingerprint:main"
 songrec-audio-file-to-recognized-song = "songrec.utils.audio_file_to_recognized_song:main"
 songrec-fingerprint-to-json = "songrec.utils.fingerprint_to_json:main"

@@ -135,6 +135,18 @@ wheels = [
 ]
 
 [[package]]
+name = "click-default-group"
+version = "1.2.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1d/ce/edb087fb53de63dad3b36408ca30368f438738098e668b78c87f93cd41df/click_default_group-1.2.4.tar.gz", hash = "sha256:eb3f3c99ec0d456ca6cd2a7f08f7d4e91771bef51b01bdd9580cc6450fe1251e", size = 3505, upload-time = "2023-08-04T07:54:58.425Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2c/1a/aff8bb287a4b1400f69e09a53bd65de96aa5cee5691925b38731c67fc695/click_default_group-1.2.4-py2.py3-none-any.whl", hash = "sha256:9b60486923720e7fc61731bdb32b617039aba820e22e1c88766b1125592eaa5f", size = 4123, upload-time = "2023-08-04T07:54:56.875Z" },
+]
+
+[[package]]
 name = "idna"
 version = "3.13"
 source = { registry = "https://pypi.org/simple" }
@@ -247,6 +259,7 @@ source = { editable = "." }
 dependencies = [
     { name = "audioop-lts" },
     { name = "click" },
+    { name = "click-default-group" },
     { name = "numpy" },
     { name = "pydub" },
     { name = "pygobject" },
@@ -259,6 +272,7 @@ dependencies = [
 requires-dist = [
     { name = "audioop-lts", specifier = ">=0.2.2" },
     { name = "click", specifier = ">=8.5.1" },
+    { name = "click-default-group", specifier = ">=1.2.4" },
     { name = "numpy", specifier = ">=2.4.4" },
     { name = "pydub", specifier = ">=0.25.1" },
     { name = "pygobject", specifier = ">=3.58.2" },
