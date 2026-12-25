@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<!DOCTYPE cambalache-project SYSTEM "cambalache-project.dtd">
+<!-- Created with Cambalache 1.2.0 -->
+<cambalache-project version="1.0.0" target_tk="gtk-4.0" depends="libadwaita-1,webkitgtk-6.0">
+  <gresources filename="resources.gresource.xml"/>
+  <css filename="style.css"/>
+  <ui filename="blueprint/interface.blp">
+    <css-provider>style.css</css-provider>
+  </ui>
+  <ui filename="blueprint/shortcuts-dialog.blp"/>
+</cambalache-project>
