@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+from songrec.utils.logging_central import LoggingCentral
+
 from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
 import click
@@ -22,6 +24,8 @@ import click
 )
 @click.pass_context
 def songrec(ctx, verbose):
+    LoggingCentral(debug_mode=True)
+
     print('Verbosity level:', verbose)
     click.echo(f'I am about to invoke {ctx.invoked_subcommand}')
     pass  # XX WIP =)

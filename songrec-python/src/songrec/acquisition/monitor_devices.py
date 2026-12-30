@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 
 from songrec.acquisition.models.parsed_device import ParsedDevice
-from logging import getLogger, DEBUG, debug
+from songrec.utils.logging_central import LoggingCentral
+
 from pprint import pformat
+from logging import debug
 from sys import argv
 
 import gi
@@ -69,8 +71,9 @@ class AudioDeviceMonitor(GObject.Object):
                             gst_name=dev.get_name(),
                             gst_device_class=dev.get_device_class(),
                             gst_path_string=dev.get_path_string(),
-                            internal_name=(dev.__gtype__.name
-                            + '::' if show_all else '')
+                            internal_name=(
+                                dev.__gtype__.name + '::' if show_all else ''
+                            )
                             + next(
                                 filter(
                                     None,
@@ -143,7 +146,7 @@ if __name__ == '__main__':
     Gst.init(argv)
     loop = GLib.MainLoop.new(None, False)
 
-    getLogger().setLevel(DEBUG)
+    LoggingCentral(debug_mode=True)
 
     def g_main():
         try:
