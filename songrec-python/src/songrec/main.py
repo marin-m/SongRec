@@ -34,3 +34,7 @@ def songrec(ctx, verbose):
 @songrec.command()
 def gui():
     pass  # XX WIP =)
+
+
+if __name__ == '__main__':
+    songrec()
