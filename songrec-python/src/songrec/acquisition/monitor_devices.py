@@ -22,6 +22,7 @@ class AudioDeviceMonitor(GObject.Object):
 
     monitor = GObject.Property(type=Gst.DeviceMonitor)
     monitoring_started: bool = False
+    device_update_pending: bool = False
 
     parsed_devices = GObject.Property(type=Gio.ListStore)  # Of ParsedDevice
 
@@ -59,12 +60,40 @@ class AudioDeviceMonitor(GObject.Object):
 
         if message.type == Gst.MessageType.DEVICE_MONITOR_STARTED:
             self.monitoring_started = True
-        if self.monitoring_started:
-            self.parse_devices()
+
+        elif message.type == Gst.MessageType.DEVICE_ADDED:
+            dev = message.get_structure().get_value('device')
+            print(
+                '⚠️ ADDING DEVICE:',
+                dev.get_path_string(),
+                dev.get_display_name(),
+            )
+
+        elif message.type == Gst.MessageType.DEVICE_REMOVED:
+            dev = message.get_structure().get_value('device')
+            print(
+                '⚠️ REMOVING DEVICE:',
+                dev.get_path_string(),
+                dev.get_display_name(),
+            )
+
+        elif message.type == Gst.MessageType.DEVICE_CHANGED:
+            dev = message.get_structure().get_value('device')
+            print(
+                '⚠️ DEVICE CHANGED:',
+                dev.get_path_string(),
+                dev.get_display_name(),
+            )
+
+        if self.monitoring_started and not self.device_update_pending:
+            self.device_update_pending = True
+            GLib.idle_add(self.parse_devices, priority=GLib.PRIORITY_LOW)
 
         return True
 
     def parse_devices(self):
+        self.device_update_pending = False
+
         with self.parsed_devices.freeze_notify():
             self.parsed_devices.remove_all()
 
@@ -153,18 +182,20 @@ class AudioDeviceMonitor(GObject.Object):
             for item in id_to_object.values():
                 self.parsed_devices.append(item)
 
-            for device in self.parsed_devices:
-                print(
-                    '==> Detected: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
-                    % (
-                        device.gst_path_string,
-                        device.internal_name,
-                        device.display_name,
-                        device.is_monitor,
-                        device.shown_by_default,
-                    )
+        for device in self.parsed_devices:
+            print(
+                '==> Detected: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
+                % (
+                    device.gst_path_string,
+                    device.internal_name,
+                    device.display_name,
+                    device.is_monitor,
+                    device.shown_by_default,
                 )
-            # ^ 🪧 Print devices to DEBUG logging
+            )
+        # ^ 🪧 Print devices to DEBUG logging
+
+        return GLib.SOURCE_REMOVE
 
     def struct_to_str(
         self, struct: Gst.Structure
@@ -191,6 +222,7 @@ if __name__ == '__main__':
 
         finally:
             pass  # loop.quit()
+        return GLib.SOURCE_REMOVE
 
     GLib.idle_add(g_main)
     loop.run()
