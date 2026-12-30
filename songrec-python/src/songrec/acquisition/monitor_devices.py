@@ -16,31 +16,37 @@ from gi.repository import GObject, GLib, Gst, Gio
 # Should be run in a GLib event loop and
 # return ParserDevice rows.
 
+PROMPT_HIDDEN_DEVICES = False
+
 
 class AudioDeviceMonitor(GObject.Object):
     __gtype_name__ = 'AudioDeviceMonitor'
 
     monitor = GObject.Property(type=Gst.DeviceMonitor)
     monitoring_started: bool = False
-    device_update_pending: bool = False
+    pending_refresh: bool = False
 
     parsed_devices = GObject.Property(type=Gio.ListStore)  # Of ParsedDevice
 
     def __init__(self):
         super().__init__()
 
+        self.parsed_devices = Gio.ListStore.new(ParsedDevice)
+
+        self.setup_monitoring()
+
+    def setup_monitoring(self):
+
         self.monitor = Gst.DeviceMonitor.new()
         self.monitor.add_filter('Audio')
-        self.monitor.set_show_all_devices(True)
+        self.monitor.set_show_all_devices(PROMPT_HIDDEN_DEVICES)
 
         bus = self.monitor.get_bus()
         bus.add_watch(GLib.PRIORITY_DEFAULT, self.on_bus_message)
 
         self.monitor.start()
 
-        self.parsed_devices = Gio.ListStore.new(ParsedDevice)
-
-        # ⚠️ TODO: The bus of the main application shall call
+        # ⚠️ The bus of the main application shall call
         #  self.parse_devices() whenever Gst.MessageType.DEVICE_ADDED
         #  or Gst.MessageType.DEVICE_REMOVED messages are emitted
         #  by the device monitor
@@ -85,21 +91,32 @@ class AudioDeviceMonitor(GObject.Object):
                 dev.get_display_name(),
             )
 
-        if self.monitoring_started and not self.device_update_pending:
-            self.device_update_pending = True
-            GLib.idle_add(self.parse_devices, priority=GLib.PRIORITY_LOW)
+        if self.monitoring_started:
+            if message.type == Gst.MessageType.DEVICE_MONITOR_STARTED:
+                self.parse_devices()
+            elif not self.pending_refresh:
+                self.pending_refresh = True
+                GLib.idle_add(self.refresh_data, priority=GLib.PRIORITY_LOW)
 
         return True
 
-    def parse_devices(self):
-        self.device_update_pending = False
+    def refresh_data(self):
+        self.pending_refresh = False
 
+        self.monitor.stop()
+
+        self.monitoring_started = False
+        self.setup_monitoring()
+
+    def parse_devices(self):
         with self.parsed_devices.freeze_notify():
             self.parsed_devices.remove_all()
 
             id_to_object: dict[str, ParsedDevice] = {}
 
-            for show_all in [False, True]:
+            for show_all in (
+                [False, True] if PROMPT_HIDDEN_DEVICES else [False]
+            ):
                 self.monitor.set_show_all_devices(show_all)
                 self.monitor.get_devices()
                 for dev in self.monitor.get_devices():
@@ -177,7 +194,7 @@ class AudioDeviceMonitor(GObject.Object):
                         id_to_object[internal_name_full] = ParsedDevice(
                             **attrs
                         )
-            self.monitor.set_show_all_devices(True)
+            self.monitor.set_show_all_devices(PROMPT_HIDDEN_DEVICES)
 
             for item in id_to_object.values():
                 self.parsed_devices.append(item)
