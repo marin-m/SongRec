@@ -56,8 +56,8 @@ class AudioDeviceMonitor(GObject.Object):
             '`on_bus_message` called: type=%r src=%r struct=%r details=%r',
             message.type,
             message.src,
-            self.struct_to_str(message.get_structure()),
-            self.struct_to_str(message.get_details())
+            self.struct_to_dict(message.get_structure()),
+            self.struct_to_dict(message.get_details())
             if message.get_details()
             else None,
         )
@@ -122,7 +122,7 @@ class AudioDeviceMonitor(GObject.Object):
                 self.monitor.set_show_all_devices(show_all)
                 self.monitor.get_devices()
                 for dev in self.monitor.get_devices():
-                    props_name, kv_props = self.struct_to_str(
+                    props_name, kv_props = self.struct_to_dict(
                         dev.get_properties()
                     )
 
@@ -245,7 +245,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         return GLib.SOURCE_REMOVE
 
-    def struct_to_str(
+    def struct_to_dict(
         self, struct: Gst.Structure
     ) -> tuple[str, dict[str, str]]:
         output = {}
