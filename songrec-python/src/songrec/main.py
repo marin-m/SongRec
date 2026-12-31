@@ -4,6 +4,7 @@ from songrec.utils.logging_central import LoggingCentral
 
 from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
+from logging import critical, info
 from dataclasses import dataclass
 from sys import argv
 import click
@@ -79,7 +80,24 @@ def microphone_to_recognized_song(
     def g_main():
         # print('WIP %r %r %d' % (list_devices, audio_device, request_interval))
 
-        AudioDeviceMonitor(exit_after_scan=list_devices, loop=loop)
+        monitor = AudioDeviceMonitor(exit_after_scan=list_devices, loop=loop)
+
+        def scanned(*args):
+            for device in monitor.parsed_devices:
+                if not audio_device or device.internal_name == audio_device:
+                    audio_src: Gst.Element = device.element_factory()
+                    break
+            else:
+                if audio_device:
+                    critical(_('Exiting: audio device not found'))
+                else:
+                    critical(_('Exiting: no audio devices found!'))
+                exit(1)
+
+            info(_('Using device %s'.replace('%s', device.internal_name)))
+
+        monitor.initial_scan.connect(scanned)
+
         return GLib.SOURCE_REMOVE
 
     GLib.idle_add(g_main)

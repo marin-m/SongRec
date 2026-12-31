@@ -24,6 +24,7 @@ class AudioDeviceMonitor(GObject.Object):
     __gtype_name__ = 'AudioDeviceMonitor'
 
     monitor = GObject.Property(type=Gst.DeviceMonitor)
+    initial_scan_done: bool = False
     monitoring_started: bool = False
     pending_refresh: bool = False
 
@@ -43,6 +44,14 @@ class AudioDeviceMonitor(GObject.Object):
         self.loop = loop
 
         self.setup_monitoring()
+
+    @GObject.Signal
+    def initial_scan(self):
+        pass
+
+    @GObject.Signal
+    def devices_scanned(self):
+        pass
 
     def setup_monitoring(self):
 
@@ -101,6 +110,9 @@ class AudioDeviceMonitor(GObject.Object):
         if self.monitoring_started:
             if message.type == Gst.MessageType.DEVICE_MONITOR_STARTED:
                 self.parse_devices()
+                if not self.initial_scan_done:
+                    self.initial_scan_done = True
+                    self.initial_scan.emit()
             elif not self.pending_refresh:
                 self.pending_refresh = True
                 GLib.idle_add(self.refresh_data, priority=GLib.PRIORITY_LOW)
@@ -248,6 +260,8 @@ class AudioDeviceMonitor(GObject.Object):
                     device.display_name,
                 )
             )
+
+        self.devices_scanned.emit()
 
         if self.exit_after_scan:
             self.loop.quit()
