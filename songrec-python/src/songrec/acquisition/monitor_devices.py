@@ -85,7 +85,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         elif message.type == Gst.MessageType.DEVICE_ADDED:
             dev = message.get_structure().get_value('device')
-            debug(
+            (info if self.monitoring_started else debug)(
                 'Audio device added: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
@@ -93,7 +93,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         elif message.type == Gst.MessageType.DEVICE_REMOVED:
             dev = message.get_structure().get_value('device')
-            debug(
+            (info if self.monitoring_started else debug)(
                 'Audio device removed: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
@@ -101,7 +101,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         elif message.type == Gst.MessageType.DEVICE_CHANGED:
             dev = message.get_structure().get_value('device')
-            debug(
+            (info if self.monitoring_started else debug)(
                 'Audio device changed: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
