@@ -232,7 +232,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         for device in self.parsed_devices:
             debug(
-                '==> Detected sound device: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
+                'Detected sound device: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
                 % (
                     device.gst_path_string,
                     device.internal_name,
@@ -262,7 +262,7 @@ if __name__ == '__main__':
     Gst.init(argv)
     loop = GLib.MainLoop.new(None, False)
 
-    LoggingCentral(debug_mode=True)
+    LoggingCentral(verbosity_level=3)
 
     def g_main():
         try:

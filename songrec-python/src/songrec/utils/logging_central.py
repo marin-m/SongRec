@@ -81,7 +81,7 @@ class LoggingCentral:
     def get_logs(self) -> Sequence[str]:
         return list(self.scrollback_handler.logs)
 
-    def __init__(self, debug_mode: bool):
+    def __init__(self, verbosity_level: int):
         self.logger = getLogger()
         self.logger.name = 'songrec'
         self.logger.setLevel(DEBUG)
@@ -90,21 +90,26 @@ class LoggingCentral:
         self.glib_logger.propagate = False
         self.glib_logger.setLevel(DEBUG)
 
-        stderr_handler = StreamHandler()
-        stderr_handler.setLevel(DEBUG)
+        app_log_handle = StreamHandler()
+        app_log_handle.setLevel(DEBUG if verbosity_level >= 1 else INFO)
         if sys.stderr.isatty():
-            stderr_handler.setFormatter(ColorFormatter())
+            app_log_handle.setFormatter(ColorFormatter())
         else:
-            stderr_handler.setFormatter(NoColorFormatter())
-        self.logger.addHandler(stderr_handler)
+            app_log_handle.setFormatter(NoColorFormatter())
+        self.logger.addHandler(app_log_handle)
 
-        stderr_handler = StreamHandler()
-        stderr_handler.setLevel(DEBUG if debug_mode else ERROR)
-        if sys.stderr.isatty():
-            stderr_handler.setFormatter(ColorFormatter())
+        glib_handle = StreamHandler()
+        if verbosity_level >= 3:
+            glib_handle.setLevel(DEBUG)
+        elif verbosity_level >= 2:
+            glib_handle.setLevel(INFO)
         else:
-            stderr_handler.setFormatter(NoColorFormatter())
-        self.glib_logger.addHandler(stderr_handler)
+            glib_handle.setLevel(ERROR)
+        if sys.stderr.isatty():
+            glib_handle.setFormatter(ColorFormatter())
+        else:
+            glib_handle.setFormatter(NoColorFormatter())
+        self.glib_logger.addHandler(glib_handle)
 
         self.scrollback_handler = ScrollbackHandler()
         self.scrollback_handler.setLevel(DEBUG)

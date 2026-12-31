@@ -3,7 +3,13 @@ from songrec.utils.logging_central import LoggingCentral
 
 from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
+from dataclasses import dataclass
 import click
+
+
+@dataclass
+class MainContext:
+    verbosity_level: int
 
 
 @click.group(
@@ -20,19 +26,24 @@ import click
     help='\b\n'
     + _("""-v: Set the log level to DEBUG instead of INFO for SongRec-related messages
 -vv: Set the log level to DEBUG for SongRec-related messages and INFO for library-related messages
--vvv: Set the log level to TRACE"""),
+-vvv: Set the log level to DEBUG for all libraries"""),
 )
 @click.pass_context
 def songrec(ctx, verbose):
-    LoggingCentral(debug_mode=True)
+    ctx.obj = MainContext(verbose)
 
-    print('Verbosity level:', verbose)
-    click.echo(f'I am about to invoke {ctx.invoked_subcommand}')
+    LoggingCentral(verbose)
+
     pass  # XX WIP =)
 
 
 @songrec.command()
-def gui():
+def microphone_to_recognized_song(ctx):
+    print('WIP')
+
+
+@songrec.command()
+def gui(ctx):
     pass  # XX WIP =)
 
 
