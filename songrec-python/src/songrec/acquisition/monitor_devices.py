@@ -132,7 +132,7 @@ class AudioDeviceMonitor(GObject.Object):
                             [
                                 kv_props.get('node.name'),
                                 kv_props.get('device.name'),
-                                kv_props.get('alsa.id'),
+                                kv_props.get('alsa.components'),
                             ],
                         ),
                         dev.get_display_name(),
