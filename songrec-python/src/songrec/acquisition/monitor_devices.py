@@ -3,8 +3,8 @@
 from songrec.acquisition.models.parsed_device import ParsedDevice
 from songrec.utils.logging_central import LoggingCentral
 
+from logging import debug, info
 from pprint import pformat
-from logging import debug
 from sys import argv
 
 import gi
@@ -52,41 +52,39 @@ class AudioDeviceMonitor(GObject.Object):
         #  by the device monitor
 
     def on_bus_message(self, bus: Gst.Bus, message: Gst.Message) -> bool:
-        print('⚠️ `on_bus_message` called: ')
-        print('==> type=' + repr(message.type))
-        print('==> src=' + repr(message.src))
-        print(
-            '==> struct=' + repr(self.struct_to_str(message.get_structure()))
+        debug(
+            '`on_bus_message` called: type=%r src=%r struct=%r details=%r',
+            message.type,
+            message.src,
+            self.struct_to_str(message.get_structure()),
+            self.struct_to_str(message.get_details())
+            if message.get_details()
+            else None,
         )
-        if message.get_details():
-            print(
-                '==> details='
-                + repr(self.struct_to_str(message.get_details()))
-            )
 
         if message.type == Gst.MessageType.DEVICE_MONITOR_STARTED:
             self.monitoring_started = True
 
         elif message.type == Gst.MessageType.DEVICE_ADDED:
             dev = message.get_structure().get_value('device')
-            print(
-                '⚠️ ADDING DEVICE:',
+            info(
+                'Audio device added: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
             )
 
         elif message.type == Gst.MessageType.DEVICE_REMOVED:
             dev = message.get_structure().get_value('device')
-            print(
-                '⚠️ REMOVING DEVICE:',
+            info(
+                'Audio device removed: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
             )
 
         elif message.type == Gst.MessageType.DEVICE_CHANGED:
             dev = message.get_structure().get_value('device')
-            print(
-                '⚠️ DEVICE CHANGED:',
+            info(
+                'Audio device changed: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
             )
@@ -101,9 +99,13 @@ class AudioDeviceMonitor(GObject.Object):
         return True
 
     def refresh_data(self):
+        info('Resetting device list...')
+
         self.pending_refresh = False
 
         self.monitor.stop()
+
+        self.monitor.get_bus().remove_watch()
 
         self.monitoring_started = False
         self.setup_monitoring()
@@ -162,10 +164,9 @@ class AudioDeviceMonitor(GObject.Object):
                     if dev.get_device_class() == 'Audio/Source':
                         if attrs['is_monitor']:
                             attrs['internal_name'] += '.monitor'
-                        # debug(
-                        #     'Adding sound device: '
-                        #     + pformat(attrs, indent=1)
-                        # )
+                        debug(
+                            'Adding sound device: ' + pformat(attrs, indent=1)
+                        )
                         id_to_object[internal_name_full] = ParsedDevice(
                             **attrs
                         )
@@ -187,10 +188,10 @@ class AudioDeviceMonitor(GObject.Object):
                         )
                         if attrs['is_monitor']:
                             attrs['internal_name'] += '.monitor'
-                        # debug(
-                        #     'Adding monitor mode sound device: '
-                        #     + pformat(attrs, indent=1)
-                        # )
+                        debug(
+                            'Adding monitor mode sound device: '
+                            + pformat(attrs, indent=1)
+                        )
                         id_to_object[internal_name_full] = ParsedDevice(
                             **attrs
                         )
@@ -200,8 +201,8 @@ class AudioDeviceMonitor(GObject.Object):
                 self.parsed_devices.append(item)
 
         for device in self.parsed_devices:
-            print(
-                '==> Detected: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
+            debug(
+                '==> Detected sound device: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
                 % (
                     device.gst_path_string,
                     device.internal_name,
