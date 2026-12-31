@@ -88,6 +88,16 @@ class SignatureGenerator:
         self.next_signature.number_samples = 0
         self.next_signature.frequency_band_to_sound_peaks = {}
 
+    @classmethod
+    def make_signature_from_file(
+        cls, file_path: str
+    ) -> DecodedMessage: ...  # ⚠️ TO BE IMPLEMENTED
+
+    @classmethod
+    def make_signature_from_buffer(
+        cls, s16le_mono_samples: List[int]
+    ) -> DecodedMessage: ...  # ⚠️ TO BE IMPLEMENTED
+
     """
         Add data to be generated a signature for, which will be
         processed when self.get_next_signature() is called. This
