@@ -38,11 +38,38 @@ def songrec(ctx, verbose):
 
 
 @songrec.command()
-def microphone_to_recognized_song(ctx):
-    print('WIP')
+@click.option(
+    '-l',
+    '--list-devices',
+    help=_('List available audio devices and quit'),
+    is_flag=True,
+)
+@click.option(
+    '-d',
+    '--audio-device',
+    help=_('Specify the audio device to use'),
+)
+@click.option(
+    '-i',
+    '--request-interval',
+    help=_(
+        'Shazam interval between requests in seconds, by default 10 (increase if you are rate-limited)'
+    ),
+    type=click.IntRange(1),
+    default=10,
+)
+@click.pass_context
+def microphone_to_recognized_song(
+    ctx,
+    list_devices: bool,
+    audio_device: str | None,
+    request_interval: int = 10,
+):
+    print('WIP %r %r %d' % (list_devices, audio_device, request_interval))
 
 
 @songrec.command()
+@click.pass_context
 def gui(ctx):
     pass  # XX WIP =)
 
