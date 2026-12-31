@@ -2,6 +2,7 @@
 
 from songrec.acquisition.models.parsed_device import ParsedDevice
 from songrec.utils.logging_central import LoggingCentral
+from gettext import gettext as _, pgettext as C_
 
 from logging import debug, info
 from pprint import pformat
@@ -26,12 +27,20 @@ class AudioDeviceMonitor(GObject.Object):
     monitoring_started: bool = False
     pending_refresh: bool = False
 
+    exit_after_scan: bool = False
+    loop = GObject.Property(type=GLib.MainLoop)
+
     parsed_devices = GObject.Property(type=Gio.ListStore)  # Of ParsedDevice
 
-    def __init__(self):
+    def __init__(
+        self, exit_after_scan: bool = False, loop: GLib.MainLoop | None = None
+    ):
         super().__init__()
 
         self.parsed_devices = Gio.ListStore.new(ParsedDevice)
+
+        self.exit_after_scan = exit_after_scan
+        self.loop = loop
 
         self.setup_monitoring()
 
@@ -67,7 +76,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         elif message.type == Gst.MessageType.DEVICE_ADDED:
             dev = message.get_structure().get_value('device')
-            info(
+            debug(
                 'Audio device added: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
@@ -75,7 +84,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         elif message.type == Gst.MessageType.DEVICE_REMOVED:
             dev = message.get_structure().get_value('device')
-            info(
+            debug(
                 'Audio device removed: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
@@ -83,7 +92,7 @@ class AudioDeviceMonitor(GObject.Object):
 
         elif message.type == Gst.MessageType.DEVICE_CHANGED:
             dev = message.get_structure().get_value('device')
-            info(
+            debug(
                 'Audio device changed: %s (%s)',
                 dev.get_path_string(),
                 dev.get_display_name(),
@@ -231,17 +240,17 @@ class AudioDeviceMonitor(GObject.Object):
                 self.parsed_devices.append(item)
 
         for device in self.parsed_devices:
-            debug(
-                'Detected sound device: path=%s, internal_name=%s, display_name=%r, monitor=%r, shown_by_default=%r'
+            info(
+                '%s %s (%s)'
                 % (
-                    device.gst_path_string,
+                    _('Available device:'),
                     device.internal_name,
                     device.display_name,
-                    device.is_monitor,
-                    device.shown_by_default,
                 )
             )
-        # ^ 🪧 Print devices to DEBUG logging
+
+        if self.exit_after_scan:
+            self.loop.quit()
 
         return GLib.SOURCE_REMOVE
 

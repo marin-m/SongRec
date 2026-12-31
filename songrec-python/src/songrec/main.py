@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
+from songrec.acquisition.monitor_devices import AudioDeviceMonitor
 from songrec.utils.logging_central import LoggingCentral
 
 from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
 from dataclasses import dataclass
+from sys import argv
 import click
+
+import gi
+
+gi.require_version('Gst', '1.0')
+
+from gi.repository import GLib, Gst
 
 
 @dataclass
@@ -32,6 +40,7 @@ class MainContext:
 def songrec(ctx, verbose):
     ctx.obj = MainContext(verbose)
 
+    Gst.init(argv)
     LoggingCentral(verbose)
 
     pass  # XX WIP =)
@@ -65,7 +74,16 @@ def microphone_to_recognized_song(
     audio_device: str | None,
     request_interval: int = 10,
 ):
-    print('WIP %r %r %d' % (list_devices, audio_device, request_interval))
+    loop = GLib.MainLoop.new(None, False)
+
+    def g_main():
+        # print('WIP %r %r %d' % (list_devices, audio_device, request_interval))
+
+        AudioDeviceMonitor(exit_after_scan=list_devices, loop=loop)
+        return GLib.SOURCE_REMOVE
+
+    GLib.idle_add(g_main)
+    loop.run()
 
 
 @songrec.command()
