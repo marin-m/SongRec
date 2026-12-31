@@ -178,12 +178,42 @@ class AudioDeviceMonitor(GObject.Object):
                         'GstWasapiDevice',
                         'GstWasapi2Device',
                     ):
+
+                        def pw_el_factory():
+                            el = Gst.ElementFactory.make('pipewiresrc')
+                            el.set_property(
+                                'target-object', kv_props['node.name']
+                            )
+                            el.set_property(
+                                'stream-properties',
+                                Gst.Structure.new_from_string(
+                                    'props,stream.capture.sink=true'
+                                ),
+                            )
+                            return el
+
+                        def wasapi_el_factory():
+                            el = Gst.ElementFactory.make('wasapisrc')
+                            el.set_property('device', kv_props['device.id'])
+                            el.set_property('loopback', True)
+                            return el
+
+                        def wasapi2_el_factory():
+                            el = Gst.ElementFactory.make('wasapi2src')
+                            el.set_property('device', kv_props['device.id'])
+                            el.set_property('loopback', True)
+                            return el
+
                         attrs.update(
                             dict(
                                 is_monitor=True,
                                 display_name='Monitor of '
                                 + attrs['display_name'],
-                                element_factory=lambda: print('!!! ⚠️ TODO'),
+                                element_factory={
+                                    'GstPipeWireDevice': pw_el_factory,
+                                    'GstWasapiDevice': wasapi_el_factory,
+                                    'GstWasapi2Device': wasapi2_el_factory,
+                                }[attrs['device_type_name']],
                             )
                         )
                         if attrs['is_monitor']:
