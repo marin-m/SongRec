@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-from songrec.acquisition.monitor_devices import AudioDeviceMonitor
-from songrec.utils.logging_central import LoggingCentral
-
 from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
+from os.path import dirname, realpath
 from logging import critical, info
 from dataclasses import dataclass
-from sys import argv
+from sys import argv, path
 import click
 
 import gi
@@ -14,6 +12,14 @@ import gi
 gi.require_version('Gst', '1.0')
 
 from gi.repository import GLib, GObject, Gst
+
+SCRIPT_DIR = dirname(realpath(__file__))
+SRC_DIR = dirname(realpath(SCRIPT_DIR))
+
+path.append(SRC_DIR)
+
+from songrec.acquisition.monitor_devices import AudioDeviceMonitor
+from songrec.utils.logging_central import LoggingCentral
 
 
 @dataclass
@@ -96,10 +102,17 @@ def microphone_to_recognized_song(
 
             info(_('Using device %s'.replace('%s', device.internal_name)))
 
-            caps = Gst.Caps.from_string('audio/x-raw')
+            caps = Gst.Caps.from_string(
+                'audio/x-raw, format=S16LE, channels=1, rate=16000, layout=interleaved'
+            )
 
             global pipeline
             pipeline = Gst.Pipeline()
+
+            audioconvert = Gst.ElementFactory.make('audioconvert', 'convert')
+            audioresample = Gst.ElementFactory.make(
+                'audioresample', 'resample'
+            )
 
             sink = Gst.ElementFactory.make('appsink', 'sink')
             sink.set_property('emit-signals', True)
@@ -131,9 +144,13 @@ def microphone_to_recognized_song(
             sink.connect('new-sample', on_buffer)
 
             pipeline.add(audio_src)
+            pipeline.add(audioconvert)
+            pipeline.add(audioresample)
             pipeline.add(sink)
 
-            assert audio_src.link_filtered(sink, caps)
+            assert audio_src.link(audioconvert)
+            assert audioconvert.link(audioresample)
+            assert audioresample.link_filtered(sink, caps)
 
             pipeline.set_state(Gst.State.PLAYING)
 
