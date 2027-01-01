@@ -17,15 +17,12 @@ SRC_DIR = dirname(realpath(SCRIPT_DIR))
 
 path.append(SRC_DIR)
 
-from songrec.acquisition.monitor_devices import AudioDeviceMonitor
-from songrec.acquisition.audio_listener import AudioListener
+from songrec.cli_main import CLIApplication, CLIOutputType
 from songrec.utils.logging_central import LoggingCentral
 
 
 class MainContext:
     verbosity_level: int
-    dev_monitor: AudioDeviceMonitor = None
-    listener: AudioListener = None
 
     def __init__(self, verbosity_level: int):
         self.verbosity_level = verbosity_level
@@ -85,52 +82,15 @@ def microphone_to_recognized_song(
     audio_device: str | None,
     request_interval: int = 10,
 ):
-    loop = GLib.MainLoop.new(None, False)
-
-    def g_main():
-        # print('WIP %r %r %d' % (list_devices, audio_device, request_interval))
-
-        monitor = AudioDeviceMonitor(exit_after_scan=list_devices, loop=loop)
-        ctx.obj.dev_monitor = monitor
-
-        def scanned(*args):
-            for device in monitor.parsed_devices:
-                if not audio_device or device.internal_name == audio_device:
-                    audio_src: Gst.Element = device.element_factory()
-                    break
-            else:
-                if audio_device:
-                    critical(_('Exiting: audio device not found'))
-                else:
-                    critical(_('Exiting: no audio devices found!'))
-                exit(1)
-
-            info(_('Using device %s'.replace('%s', device.internal_name)))
-
-            def on_audio(listener: AudioListener, payload: bytes):
-                info('Got %d bytes of s16le 16 KHz audio data' % len(payload))
-
-                # ⚠️ TODO process data and query Shazam
-
-            listener = AudioListener(audio_src)
-            listener.audio_received.connect(on_audio)
-
-            # Avoid garbage collection of the listener object
-            ctx.obj.listener = listener
-
-        monitor.initial_scan.connect(scanned)
-
-        return GLib.SOURCE_REMOVE
-
-    GLib.idle_add(g_main)
-    try:
-        loop.run()
-    finally:
-        # Cleanup threads, avoiding crash
-        if ctx.obj.listener:
-            ctx.obj.listener.stop()
-        if ctx.obj.dev_monitor:
-            ctx.obj.dev_monitor.stop()
+    CLIApplication(
+        enable_mpris=False,
+        list_devices=list_devices,
+        recognize_once=True,
+        audio_device=audio_device,
+        request_interval=request_interval,
+        input_file=None,
+        output_type=CLIOutputType.json,
+    )
 
 
 @songrec.command()
