@@ -3,7 +3,6 @@ from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
 from os.path import dirname, realpath
 from logging import critical, info
-from dataclasses import dataclass
 from sys import argv, path
 import click
 
@@ -19,12 +18,17 @@ SRC_DIR = dirname(realpath(SCRIPT_DIR))
 path.append(SRC_DIR)
 
 from songrec.acquisition.monitor_devices import AudioDeviceMonitor
+from songrec.acquisition.audio_listener import AudioListener
 from songrec.utils.logging_central import LoggingCentral
 
 
-@dataclass
 class MainContext:
     verbosity_level: int
+    dev_monitor: AudioDeviceMonitor = None
+    listener: AudioListener = None
+
+    def __init__(self, verbosity_level: int):
+        self.verbosity_level = verbosity_level
 
 
 @click.group(
@@ -87,6 +91,7 @@ def microphone_to_recognized_song(
         # print('WIP %r %r %d' % (list_devices, audio_device, request_interval))
 
         monitor = AudioDeviceMonitor(exit_after_scan=list_devices, loop=loop)
+        ctx.obj.dev_monitor = monitor
 
         def scanned(*args):
             for device in monitor.parsed_devices:
@@ -102,93 +107,30 @@ def microphone_to_recognized_song(
 
             info(_('Using device %s'.replace('%s', device.internal_name)))
 
-            caps = Gst.Caps.from_string(
-                'audio/x-raw, format=S16LE, channels=1, rate=16000, layout=interleaved'
-            )
+            def on_audio(listener: AudioListener, payload: bytes):
+                info('Got %d bytes of s16le 16 KHz audio data' % len(payload))
 
-            global pipeline
-            pipeline = Gst.Pipeline()
+                # ⚠️ TODO process data and query Shazam
 
-            audioconvert = Gst.ElementFactory.make('audioconvert', 'convert')
-            audioresample = Gst.ElementFactory.make(
-                'audioresample', 'resample'
-            )
+            listener = AudioListener(audio_src)
+            listener.audio_received.connect(on_audio)
 
-            sink = Gst.ElementFactory.make('appsink', 'sink')
-            sink.set_property('emit-signals', True)
-
-            def on_buffer(sink: Gst.AppSink):
-                sample = sink.emit('pull-sample')
-                buf = sample.get_buffer()
-                caps = sample.get_caps()
-                data = buf.extract_dup(0, GObject.G_MAXSIZE)
-                metadata = []
-
-                def process_meta(bus: Gst.Bus, meta: Gst.Meta):
-                    metadata.append(meta)
-                    return True
-
-                buf.foreach_meta(process_meta)
-                caps_format = [
-                    struct_to_dict(caps.get_structure(idx))
-                    for idx in range(caps.get_size())
-                ]
-                info(
-                    'ℹ️ sink.on_buffer called on %r (%r): [%d bytes]',
-                    caps_format,
-                    metadata,
-                    len(data),
-                )
-                return False
-
-            sink.connect('new-sample', on_buffer)
-
-            pipeline.add(audio_src)
-            pipeline.add(audioconvert)
-            pipeline.add(audioresample)
-            pipeline.add(sink)
-
-            assert audio_src.link(audioconvert)
-            assert audioconvert.link(audioresample)
-            assert audioresample.link_filtered(sink, caps)
-
-            pipeline.set_state(Gst.State.PLAYING)
-
-            def struct_to_dict(
-                struct: Gst.Structure,
-            ) -> tuple[str, dict[str, str]]:
-                output = {}
-
-                def foreach_proc(k, v) -> bool:
-                    output[k.as_str()] = v if isinstance(v, str) else repr(v)
-                    return True
-
-                struct.foreach_id_str(foreach_proc)
-                return struct.get_name(), output
-
-            def on_message(bus: Gst.Bus, message: Gst.Message):
-                info(
-                    'ℹ️ pipeline.on_message called: type=%r src=%r struct=%r details=%r',
-                    message.type,
-                    message.src,
-                    struct_to_dict(message.get_structure())
-                    if message.get_structure()
-                    else None,
-                    struct_to_dict(message.get_details())
-                    if message.get_details()
-                    else None,
-                )
-
-            bus = pipeline.get_bus()
-            bus.add_signal_watch()
-            bus.connect('message', on_message)
+            # Avoid garbage collection of the listener object
+            ctx.obj.listener = listener
 
         monitor.initial_scan.connect(scanned)
 
         return GLib.SOURCE_REMOVE
 
     GLib.idle_add(g_main)
-    loop.run()
+    try:
+        loop.run()
+    finally:
+        # Cleanup threads, avoiding crash
+        if ctx.obj.listener:
+            ctx.obj.listener.stop()
+        if ctx.obj.dev_monitor:
+            ctx.obj.dev_monitor.stop()
 
 
 @songrec.command()

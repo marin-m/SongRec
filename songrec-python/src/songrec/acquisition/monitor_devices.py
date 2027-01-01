@@ -69,6 +69,9 @@ class AudioDeviceMonitor(GObject.Object):
         #  or Gst.MessageType.DEVICE_REMOVED messages are emitted
         #  by the device monitor
 
+    def stop(self):
+        self.monitor.stop()
+
     def on_bus_message(self, bus: Gst.Bus, message: Gst.Message) -> bool:
         debug(
             '`on_bus_message` called: type=%r src=%r struct=%r details=%r',
