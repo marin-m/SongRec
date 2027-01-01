@@ -89,11 +89,11 @@ class CLIApplication:
 
             info(_('Using device %s'.replace('%s', device.internal_name)))
 
-            def on_songrec(recognizer: AudioRecognizer, info: object):
-                pass  # ⚠️ TODO
+            def on_songrec(recognizer: AudioRecognizer, data: dict):
+                info('Got song recognition data: %r' % data)
 
-            def on_fingerprint(recognizer: AudioRecognizer, fingerprint: dict):
-                pass  # ⚠️ TODO
+            def on_fingerprint(recognizer: AudioRecognizer, fingerprint: str):
+                info('Got song fingerprint: %s' % fingerprint)
 
             recognizer = AudioRecognizer(audio_src)
             recognizer.got_fingerprint.connect(on_fingerprint)
