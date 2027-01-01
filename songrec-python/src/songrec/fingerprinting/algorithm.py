@@ -12,6 +12,8 @@ from numpy import (
 )
 from typing import Dict, List, Set, Sequence, Union, Optional, Any
 from struct import pack, unpack
+from pydub import AudioSegment
+from numpy import zeros, int16
 from enum import IntEnum
 from copy import copy
 
@@ -75,11 +77,6 @@ class SignatureGenerator:
             buffer_size=256, default_value=[0] * 1025
         )
 
-        # How much data to send to Shazam at once?
-
-        self.MAX_TIME_SECONDS = 3.1
-        self.MAX_PEAKS = 255
-
         # The object that will hold information about the next fingerpring
         # to be produced
 
@@ -89,79 +86,51 @@ class SignatureGenerator:
         self.next_signature.frequency_band_to_sound_peaks = {}
 
     @classmethod
-    def make_signature_from_file(
-        cls, file_path: str
-    ) -> DecodedMessage: ...  # ⚠️ TO BE IMPLEMENTED
+    def make_signature_from_file(cls, file_path: str) -> DecodedMessage:
+
+        # ⚠️ TODO: Switch to GStreamer
+        audio = AudioSegment.from_file(file_path)
+
+        # Downsample the raw PCM samples to 16 KHz
+
+        audio = audio.set_sample_width(2)
+        audio = audio.set_frame_rate(16000)
+        audio = audio.set_channels(1)
+
+        samples_arr = audio.get_array_of_samples()
+        array_len = samples_arr.buffer_info()[1]
+
+        # Pad the input to at least 12 seconds in order
+        # to avoid missing data at the end of the input
+
+        min_samples = 12 * 16000
+
+        if array_len < min_samples:
+            samples_arr.extend(zeros(min_samples - array_len, int16))
+            array_len = min_samples
+            assert samples_arr.buffer_info()[1] == array_len
+
+        # Prefer starting at the middle at the song, and with a
+        # substantial bit of music to provide.
+
+        if array_len > min_samples:
+            middle = array_len // 2
+
+            samples_arr = samples_arr[
+                middle - (6 * 16000) : middle + (6 * 16000)
+            ]
+
+        return cls.make_signature_from_buffer(samples_arr)
+
+    """
+        This function expects signed 16-bit 16 KHz mono PCM samples.
+    """
 
     @classmethod
     def make_signature_from_buffer(
         cls, s16le_mono_samples: List[int]
-    ) -> DecodedMessage: ...  # ⚠️ TO BE IMPLEMENTED
-
-    """
-        Add data to be generated a signature for, which will be
-        processed when self.get_next_signature() is called. This
-        function expects signed 16-bit 16 KHz mono PCM samples.
-    """
-
-    def feed_input(self, s16le_mono_samples: List[int]):
-
-        self.input_pending_processing += s16le_mono_samples
-
-    """
-        Consume some of the samples fed to self.feed_input(), and return
-        a Shazam signature (DecodedMessage object) to be sent to servers
-        once "enough data has been gathered".
-        
-        Except if there are no more samples to be consumed, in this case
-        we will return None.
-    """
-
-    def get_next_signature(self) -> Optional[DecodedMessage]:
-
-        if len(self.input_pending_processing) - self.samples_processed < 128:
-            return None
-
-        while len(
-            self.input_pending_processing
-        ) - self.samples_processed >= 128 and (
-            self.next_signature.number_samples
-            / self.next_signature.sample_rate_hz
-            < self.MAX_TIME_SECONDS
-            or sum(
-                len(peaks)
-                for peaks in self.next_signature.frequency_band_to_sound_peaks.values()
-            )
-            < self.MAX_PEAKS
-        ):
-            self.process_input(
-                self.input_pending_processing[
-                    self.samples_processed : self.samples_processed + 128
-                ]
-            )
-
-            self.samples_processed += 128
-
-        returned_signature = self.next_signature
-
-        self.next_signature = DecodedMessage()
-        self.next_signature.sample_rate_hz = 16000
-        self.next_signature.number_samples = 0
-        self.next_signature.frequency_band_to_sound_peaks = {}
-
-        self.ring_buffer_of_samples: RingBuffer[int] = RingBuffer(
-            buffer_size=2048, default_value=0
-        )
-        self.fft_outputs: RingBuffer[List[float]] = RingBuffer(
-            buffer_size=256, default_value=[0.0 * 1025]
-        )
-        self.spread_ffts_output: RingBuffer[List[float]] = RingBuffer(
-            buffer_size=256, default_value=[0] * 1025
-        )
-
-        return returned_signature
-
-    def process_input(self, s16le_mono_samples: List[int]):
+    ) -> DecodedMessage:
+        self = cls()
 
         self.next_signature.number_samples += len(s16le_mono_samples)
 
@@ -171,6 +140,8 @@ class SignatureGenerator:
             )
 
             self.do_peak_spreading_and_recognition()
+
+        return self.next_signature
 
     def do_fft(self, batch_of_128_s16le_mono_samples):
 
