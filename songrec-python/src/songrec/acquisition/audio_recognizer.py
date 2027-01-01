@@ -101,30 +101,25 @@ class AudioRecognizer(GObject.Object):
 
                 # Query Shazam recognition HERE,
                 # then trigger signals
-                signature: DecodedMessage = (
-                    SignatureGenerator.make_signature_from_buffer(
-                        self.twelve_seconds_buffer
-                    )
-                )
 
-                def got_signature():
-
-                    try:
-                        self.got_fingerprint.emit(signature.encode_to_uri())
-
-                        # ⚠️ TODO Use libsoup for async
-                        self.song_recognized.emit(
-                            recognize_song_from_signature(signature)
+                try:
+                    signature: DecodedMessage = (
+                        SignatureGenerator.make_signature_from_buffer(
+                            self.twelve_seconds_buffer
                         )
+                    )
 
-                        self.number_unprocessed_samples = 0
+                    GLib.idle_add(
+                        self.got_fingerprint.emit, signature.encode_to_uri()
+                    )
 
-                    finally:
-                        self.processing_already_ongoing = False
+                    http_resp = recognize_song_from_signature(signature)
 
-                    return GLib.SOURCE_REMOVE
+                    GLib.idle_add(self.song_recognized.emit, http_resp)
 
-                GLib.idle_add(got_signature)
+                finally:
+                    self.processing_already_ongoing = False
+                    self.number_unprocessed_samples = 0
 
             thread = Thread(target=processing_thread)
             thread.daemon = True
