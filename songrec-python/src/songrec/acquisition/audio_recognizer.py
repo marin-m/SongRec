@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from gettext import gettext as _, pgettext as C_
+from threading import Thread
 from struct import unpack
 from logging import info
 
@@ -21,6 +22,7 @@ class AudioRecognizer(GObject.Object):
     audio_listener: AudioListener
 
     twelve_seconds_buffer: list[int]
+    processing_already_ongoing: bool = False
     number_unprocessed_samples: int = 0
     number_unmeasured_samples: int = 0
 
@@ -86,25 +88,45 @@ class AudioRecognizer(GObject.Object):
         if (
             self.number_unprocessed_samples
             >= self.BUF_HZ * request_interval_secs
-        ):
-            # ⚠️ TODO Put processing in background thread
-            if any(self.twelve_seconds_buffer):
-                # Query Shazam recognition HERE,
-                # then trigger signals
-                signature: DecodedMessage = (
-                    SignatureGenerator.make_signature_from_buffer(
-                        self.twelve_seconds_buffer
+        ) and not self.processing_already_ongoing:
+            self.processing_already_ongoing = True
+
+            # Do processing in background thread
+            def processing_thread():
+                # ⚠️ TODO add Rust implementation support
+                if any(self.twelve_seconds_buffer):
+                    # Query Shazam recognition HERE,
+                    # then trigger signals
+                    signature: DecodedMessage = (
+                        SignatureGenerator.make_signature_from_buffer(
+                            self.twelve_seconds_buffer
+                        )
                     )
-                )
 
-                self.got_fingerprint.emit(signature.encode_to_uri())
+                    def got_signature():
 
-                # ⚠️ TODO Use libsoup for async
-                self.song_recognized.emit(
-                    recognize_song_from_signature(signature)
-                )
+                        try:
+                            self.got_fingerprint.emit(
+                                signature.encode_to_uri()
+                            )
 
-                self.number_unprocessed_samples = 0
+                            # ⚠️ TODO Use libsoup for async
+                            self.song_recognized.emit(
+                                recognize_song_from_signature(signature)
+                            )
+
+                            self.number_unprocessed_samples = 0
+
+                        finally:
+                            self.processing_already_ongoing = False
+
+                        return GLib.SOURCE_REMOVE
+
+                    GLib.idle_add(got_signature)
+
+            thread = Thread(target=processing_thread)
+            thread.daemon = True
+            thread.start()
 
         # Do microphone volume measurement every 24th of second (so that we can
         # update it at 24 FPS) and over the last two 100th of second (so that we
