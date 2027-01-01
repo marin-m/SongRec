@@ -7,7 +7,7 @@ from logging import info, critical
 from enum import IntEnum
 
 from songrec.acquisition.monitor_devices import AudioDeviceMonitor
-from songrec.acquisition.audio_listener import AudioListener
+from songrec.acquisition.audio_recognizer import AudioRecognizer
 
 import gi
 
@@ -24,7 +24,7 @@ class CLIOutputType(IntEnum):
 
 class CLIApplication:
     dev_monitor: AudioDeviceMonitor = None
-    listener: AudioListener = None
+    recognizer: AudioRecognizer = None
 
     enable_mpris: bool
     list_devices: bool
@@ -55,17 +55,18 @@ class CLIApplication:
         self.output_type = output_type
 
         try:
-            GLib.idle_add(self.process)
+            if self.input_file is None:
+                GLib.idle_add(self.process_audio_device)
 
             self.loop.run()
         finally:
             # Cleanup threads, avoiding crash
-            if self.listener:
-                self.listener.stop()
+            if self.recognizer:
+                self.recognizer.stop()
             if self.dev_monitor:
                 self.dev_monitor.stop()
 
-    def process(self):
+    def process_audio_device(self):
         monitor = AudioDeviceMonitor(
             exit_after_scan=self.list_devices, loop=self.loop
         )
@@ -88,16 +89,18 @@ class CLIApplication:
 
             info(_('Using device %s'.replace('%s', device.internal_name)))
 
-            def on_audio(listener: AudioListener, payload: bytes):
-                info('Got %d bytes of s16le 16 KHz audio data' % len(payload))
+            def on_songrec(recognizer: AudioRecognizer, info: object):
+                pass  # ⚠️ TODO
 
-                # ⚠️ TODO process data and query Shazam
+            def on_fingerprint(recognizer: AudioRecognizer, fingerprint: dict):
+                pass  # ⚠️ TODO
 
-            listener = AudioListener(audio_src)
-            listener.audio_received.connect(on_audio)
+            recognizer = AudioRecognizer(audio_src)
+            recognizer.got_fingerprint.connect(on_fingerprint)
+            recognizer.song_recognized.connect(on_songrec)
 
-            # Avoid garbage collection of the listener object
-            self.listener = listener
+            # Avoid garbage collection of the recognizer object
+            self.recognizer = recognizer
 
         monitor.initial_scan.connect(scanned)
 
