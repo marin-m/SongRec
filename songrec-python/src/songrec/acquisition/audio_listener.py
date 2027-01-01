@@ -14,7 +14,7 @@ from gi.repository import GLib, GObject, Gst
 class AudioListener(GObject.Object):
     __gtype_name__ = 'AudioListener'
 
-    pipeline: Gst.Pipeline
+    pipeline: Gst.Pipeline = None
 
     def __init__(self, audio_src: Gst.Element):
 
@@ -27,6 +27,8 @@ class AudioListener(GObject.Object):
             'audio/x-raw, format=S16LE, channels=1, rate=16000, layout=interleaved'
         )
 
+        if self.pipeline:
+            self.stop()
         self.pipeline = Gst.Pipeline()
 
         audioconvert = Gst.ElementFactory.make('audioconvert', 'convert')
