@@ -86,43 +86,45 @@ class AudioRecognizer(GObject.Object):
         self.number_unprocessed_samples += len(raw_pcm_samples)
 
         if (
-            self.number_unprocessed_samples
-            >= self.BUF_HZ * request_interval_secs
-        ) and not self.processing_already_ongoing:
+            (
+                self.number_unprocessed_samples
+                >= self.BUF_HZ * request_interval_secs
+            )
+            and not self.processing_already_ongoing
+            and any(self.twelve_seconds_buffer)
+        ):
             self.processing_already_ongoing = True
 
             # Do processing in background thread
             def processing_thread():
                 # ⚠️ TODO add Rust implementation support
-                if any(self.twelve_seconds_buffer):
-                    # Query Shazam recognition HERE,
-                    # then trigger signals
-                    signature: DecodedMessage = (
-                        SignatureGenerator.make_signature_from_buffer(
-                            self.twelve_seconds_buffer
-                        )
+
+                # Query Shazam recognition HERE,
+                # then trigger signals
+                signature: DecodedMessage = (
+                    SignatureGenerator.make_signature_from_buffer(
+                        self.twelve_seconds_buffer
                     )
+                )
 
-                    def got_signature():
+                def got_signature():
 
-                        try:
-                            self.got_fingerprint.emit(
-                                signature.encode_to_uri()
-                            )
+                    try:
+                        self.got_fingerprint.emit(signature.encode_to_uri())
 
-                            # ⚠️ TODO Use libsoup for async
-                            self.song_recognized.emit(
-                                recognize_song_from_signature(signature)
-                            )
+                        # ⚠️ TODO Use libsoup for async
+                        self.song_recognized.emit(
+                            recognize_song_from_signature(signature)
+                        )
 
-                            self.number_unprocessed_samples = 0
+                        self.number_unprocessed_samples = 0
 
-                        finally:
-                            self.processing_already_ongoing = False
+                    finally:
+                        self.processing_already_ongoing = False
 
-                        return GLib.SOURCE_REMOVE
+                    return GLib.SOURCE_REMOVE
 
-                    GLib.idle_add(got_signature)
+                GLib.idle_add(got_signature)
 
             thread = Thread(target=processing_thread)
             thread.daemon = True
