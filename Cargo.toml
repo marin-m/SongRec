@@ -2,5 +2,6 @@
 resolver = "3"
 members = [
     "songrec",
+    "songrec-python/songrec-native",
     "packaging/xtask-mangen"
 ]
