@@ -2641,7 +2641,12 @@ dependencies = [
 name = "songrec-native"
 version = "0.1.0"
 dependencies = [
+ "base64",
+ "byteorder",
+ "crc32fast",
  "pyo3",
+ "realfft",
+ "rustfft",
 ]
 
 [[package]]

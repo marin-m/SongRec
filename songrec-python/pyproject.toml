@@ -22,6 +22,7 @@ dependencies = [
     "pytz>=2026.2",
     "requests>=2.33.1",
     "sounddevice>=0.5.5",
+    "songrec-native"
 ]
 classifiers = [
     "Intended Audience :: Developers",
@@ -40,6 +41,12 @@ Issues = "https://github.com/marin-m/SongRec/issues"
 
 [project.scripts]
 songrec-python = "songrec.main:main"
+
+[tool.uv.workspace]
+members = ["songrec-native"]
+
+[tool.uv.sources]
+songrec-native = { workspace = true }
 
 [tool.ruff]
 line-length = 79

@@ -19,6 +19,7 @@ from copy import copy
 
 HANNING_MATRIX = hanning(2050)[1:-1]  # Wipe trailing and leading zeroes
 
+from songrec_native import NativeSignatureGenerator
 
 from songrec.fingerprinting.signature_format import (
     DecodedMessage,
@@ -130,6 +131,13 @@ class SignatureGenerator:
     def make_signature_from_buffer(
         cls, s16le_mono_samples: List[int]
     ) -> DecodedMessage:
+        if NativeSignatureGenerator:
+            return DecodedMessage.decode_from_uri(
+                NativeSignatureGenerator.make_signature_from_buffer(
+                    s16le_mono_samples
+                )
+            )
+
         self = cls()
 
         self.next_signature.number_samples += len(s16le_mono_samples)

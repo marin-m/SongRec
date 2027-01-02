@@ -16,7 +16,6 @@ path.append(SRC_DIR)
 # Register click commands
 
 from songrec.cli.songrec import songrec as main
-from songrec.gui.app import MainApplication
 
 import songrec.cli.listen
 import songrec.cli.recognize
@@ -32,6 +31,8 @@ import songrec.cli.long.microphone_to_recognized_song
 @click.pass_context
 def gui(ctx):
     GLib.set_prgname('re.fossplant.songrec')
+
+    from songrec.gui.app import MainApplication
 
     app = MainApplication(
         ctx.obj.logging_central,
