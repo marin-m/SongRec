@@ -2,6 +2,7 @@
 
 from gettext import gettext as _, pgettext as C_
 from os.path import dirname, realpath
+from functools import partial
 from sys import path
 import click
 
@@ -14,6 +15,11 @@ path.append(SRC_DIR)
 # Register click commands
 
 from songrec.cli.songrec import songrec as main
+
+import songrec.cli.audio_file_to_fingerprint
+import songrec.cli.audio_file_to_recognized_song
+import songrec.cli.fingerprint_to_recognized_song
+import songrec.cli.fingerprint_to_json
 import songrec.cli.microphone_to_recognized_song
 
 
@@ -22,6 +28,8 @@ import songrec.cli.microphone_to_recognized_song
 def gui(ctx):
     pass  # XX WIP =)
 
+
+main = partial(main, max_content_width=1024)
 
 if __name__ == '__main__':
     main()

@@ -1,45 +1,32 @@
 #!/usr/bin/env python3
-# -*- encoding: Utf-8 -*-
-from os.path import dirname, realpath
-from argparse import ArgumentParser
+
+from gettext import gettext as _, pgettext as C_
 from json import dumps
-
-SCRIPT_DIR = dirname(realpath(__file__))
-MODULE_DIR = dirname(realpath(SCRIPT_DIR))
-SRC_DIR = dirname(realpath(MODULE_DIR))
-
-import sys
-
-sys.path.append(SRC_DIR)
+import click
 
 from songrec.fingerprinting.communication import recognize_song_from_signature
 from songrec.fingerprinting.signature_format import DecodedMessage
 from songrec.fingerprinting.algorithm import SignatureGenerator
-
-"""
-    Sample usage: uv run ./audio_file_to_fingerprint.py ../tests/stupeflip.wav
-"""
+from songrec.cli.songrec import songrec as main
 
 
-def main():
-    args = ArgumentParser(
-        description='Generate a Shazam fingerprint from a '
+@main.command(
+    short_help=_(
+        'Generate a Shazam fingerprint from a '
         + "sound file, perform song recognition towards Shazam's servers and "
         + 'print obtained information to the standard output.'
     )
-
-    args.add_argument('input_file', help='The .WAV or .MP3 file to recognize.')
-
-    args = args.parse_args()
+)
+@click.argument(
+    'input_file',
+    help=_('The .WAV or .MP3 file to recognize.'),
+)
+def audio_file_to_recognized_song(input_file: str):
 
     signature: DecodedMessage = SignatureGenerator.make_signature_from_file(
-        args.input_file
+        input_file
     )
 
     results = recognize_song_from_signature(signature)
 
     print(dumps(results, indent=4, ensure_ascii=False))
-
-
-if __name__ == '__main__':
-    main()

@@ -40,11 +40,6 @@ Issues = "https://github.com/marin-m/SongRec/issues"
 
 [project.scripts]
 songrec-python = "songrec.main:main"
-songrec-audio-file-to-fingerprint = "songrec.cli.audio_file_to_fingerprint:main"
-songrec-audio-file-to-recognized-song = "songrec.cli.audio_file_to_recognized_song:main"
-songrec-fingerprint-to-json = "songrec.cli.fingerprint_to_json:main"
-songrec-fingerprint-to-recognized-song = "songrec.cli.fingerprint_to_recognized_song:main"
-songrec-fingerprint-to-sound = "songrec.cli.fingerprint_to_sound:main"
 
 [tool.ruff]
 line-length = 79
