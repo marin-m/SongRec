@@ -16,8 +16,9 @@ from gi.repository import Gst
 
 @click.group(
     cls=DefaultGroup,
-    help=_('An open-source Shazam client for Linux, written in Rust.'),
+    help=_('An open-source Shazam client, designed for Linux.'),
     default='gui',
+    default_if_no_args=True,
     context_settings=dict(help_option_names=['-h', '--help']),
 )
 @click.version_option(None, '-V', '--version')
@@ -33,3 +34,8 @@ from gi.repository import Gst
 def songrec(verbose):
     Gst.init(argv)
     LoggingCentral(verbose)
+
+
+@songrec.group(help=_('Advanced operations'))
+def advanced():
+    pass

@@ -5,10 +5,10 @@ import click
 
 from songrec.fingerprinting.signature_format import DecodedMessage
 from songrec.fingerprinting.algorithm import SignatureGenerator
-from songrec.cli.songrec import songrec as main
+from songrec.cli.songrec import advanced
 
 
-@main.command(
+@advanced.command(
     short_help=_(
         'Generate a Shazam fingerprint from a '
         + 'sound file, and print it to the standard output.'

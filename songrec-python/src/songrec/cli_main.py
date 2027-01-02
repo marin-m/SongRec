@@ -92,6 +92,9 @@ class CLIApplication:
             def on_songrec(recognizer: AudioRecognizer, data: dict):
                 info('Got song recognition data: %r' % data)
 
+                if self.recognize_once:
+                    self.loop.quit()
+
             def on_fingerprint(recognizer: AudioRecognizer, fingerprint: str):
                 info('Got song fingerprint: %s' % fingerprint)
 

@@ -16,14 +16,17 @@ path.append(SRC_DIR)
 
 from songrec.cli.songrec import songrec as main
 
-import songrec.cli.audio_file_to_fingerprint
-import songrec.cli.audio_file_to_recognized_song
-import songrec.cli.fingerprint_to_recognized_song
-import songrec.cli.fingerprint_to_json
-import songrec.cli.microphone_to_recognized_song
+import songrec.cli.listen
+import songrec.cli.recognize
+
+import songrec.cli.long.audio_file_to_fingerprint
+import songrec.cli.long.audio_file_to_recognized_song
+import songrec.cli.long.fingerprint_to_recognized_song
+import songrec.cli.long.fingerprint_to_json
+import songrec.cli.long.microphone_to_recognized_song
 
 
-@main.command()
+@main.command(short_help=_('The default action. Display a GUI.'))
 @click.pass_context
 def gui(ctx):
     pass  # XX WIP =)

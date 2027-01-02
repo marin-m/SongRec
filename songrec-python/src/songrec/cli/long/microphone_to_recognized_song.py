@@ -4,10 +4,10 @@ from gettext import gettext as _, pgettext as C_
 import click
 
 from songrec.cli_main import CLIApplication, CLIOutputType
-from songrec.cli.songrec import songrec as main
+from songrec.cli.songrec import advanced
 
 
-@main.command(
+@advanced.command(
     short_help=_(
         'Recognize a currently playing song using '
         + 'the microphone and print obtained information '
@@ -38,7 +38,7 @@ from songrec.cli.songrec import songrec as main
 def microphone_to_recognized_song(
     list_devices: bool,
     audio_device: str | None,
-    request_interval: int = 10,
+    request_interval: int,
 ):
     CLIApplication(
         enable_mpris=False,

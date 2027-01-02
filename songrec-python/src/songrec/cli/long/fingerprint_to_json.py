@@ -5,10 +5,10 @@ from json import dumps
 import click
 
 from songrec.fingerprinting.signature_format import DecodedMessage
-from songrec.cli.songrec import songrec as main
+from songrec.cli.songrec import advanced
 
 
-@main.command(
+@advanced.command(
     short_help=_(
         'Convert a data-URI Shazam fingerprint '
         + 'into readable JSON, written to the standard output.'

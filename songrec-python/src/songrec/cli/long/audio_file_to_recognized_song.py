@@ -7,10 +7,10 @@ import click
 from songrec.fingerprinting.communication import recognize_song_from_signature
 from songrec.fingerprinting.signature_format import DecodedMessage
 from songrec.fingerprinting.algorithm import SignatureGenerator
-from songrec.cli.songrec import songrec as main
+from songrec.cli.songrec import advanced
 
 
-@main.command(
+@advanced.command(
     short_help=_(
         'Generate a Shazam fingerprint from a '
         + "sound file, perform song recognition towards Shazam's servers and "
