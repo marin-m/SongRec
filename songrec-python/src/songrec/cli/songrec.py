@@ -14,6 +14,10 @@ gi.require_version('Gst', '1.0')
 from gi.repository import Gst
 
 
+class ArgsContext:
+    logging_central: LoggingCentral
+
+
 @click.group(
     cls=DefaultGroup,
     help=_('An open-source Shazam client, designed for Linux.'),
@@ -31,9 +35,11 @@ from gi.repository import Gst
 -vv: Set the log level to DEBUG for SongRec-related messages and INFO for library-related messages
 -vvv: Set the log level TRACE for SongRec-related messages and DEBUG for all libraries"""),
 )
-def songrec(verbose):
+@click.pass_context
+def songrec(ctx, verbose):
     Gst.init(argv)
-    LoggingCentral(verbose)
+    ctx.obj = ArgsContext()
+    ctx.obj.logging_central = LoggingCentral(verbose)
 
 
 @songrec.group(help=_('Advanced operations'))

@@ -2,6 +2,7 @@
 
 from gettext import gettext as _, pgettext as C_
 from os.path import dirname, realpath
+from gi.repository import GLib
 from functools import partial
 from sys import path
 import click
@@ -15,6 +16,7 @@ path.append(SRC_DIR)
 # Register click commands
 
 from songrec.cli.songrec import songrec as main
+from songrec.gui.app import MainApplication
 
 import songrec.cli.listen
 import songrec.cli.recognize
@@ -29,6 +31,14 @@ import songrec.cli.long.microphone_to_recognized_song
 @main.command(short_help=_('The default action. Display a GUI.'))
 @click.pass_context
 def gui(ctx):
+    GLib.set_prgname('re.fossplant.songrec')
+
+    app = MainApplication(
+        ctx.obj.logging_central,
+        application_id='re.fossplant.songrec',
+    )
+
+    app.run()
     pass  # XX WIP =)
 
 

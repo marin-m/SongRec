@@ -6,7 +6,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
 -->
 <interface>
   <requires lib="gtk" version="4.0"/>
-  <object class="AdwApplicationWindow" id="main_window">
+  <template class="MainWindow" parent="AdwApplicationWindow">
     <property name="accessible-role">79</property>
     <property name="content">
       <object class="AdwNavigationView" id="main_window_pages">
@@ -599,7 +599,7 @@ corresponding .blp file and regenerate this file with blueprint-compiler.
         <setter object="layout_box" property="homogeneous">false</setter>
       </object>
     </child>
-  </object>
+  </template>
   <menu id="main_menu_model">
     <section id="menu_section">
       <item>

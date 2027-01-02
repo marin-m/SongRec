@@ -2,7 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 using Gio 2.0;
 
-Adw.ApplicationWindow main_window {
+template $MainWindow: Adw.ApplicationWindow {
   accessible-role: application;
 
   content: Adw.NavigationView main_window_pages {

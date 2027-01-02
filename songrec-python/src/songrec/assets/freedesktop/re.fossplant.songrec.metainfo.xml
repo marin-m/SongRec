@@ -58,6 +58,15 @@ https://hughsie.github.io/oars/index.html
 -->
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.9.0" date="2026-12-02">
+      <description>
+        <ul>
+          <li>Rewrite program GUI to Python for better maintainability</li>
+          <li>Make a dedicated PyO3 Rust module for song recognition</li>
+          <li>Port audio processing code to GStreamer instead of Rodio+CPAL+FreeDesktop for better portability</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.8.4" date="2026-12-02">
       <description>
         <ul>
