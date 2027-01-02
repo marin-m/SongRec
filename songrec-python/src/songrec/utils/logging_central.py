@@ -13,6 +13,7 @@ from logging import (
     Logger,
     LogRecord,
 )
+import logging
 
 from re import split, IGNORECASE
 from collections import deque
@@ -26,6 +27,26 @@ MEMORY_LOG_LINES = 5000
 LOG_FORMAT = '[{asctime}] [{name} {process}] - {levelname} - {message} ({pathname_last}:{lineno})'
 
 BASE_FORMATTER = Formatter(fmt=LOG_FORMAT, style='{')
+
+
+TRACE = 9
+logging.TRACE = TRACE
+logging.addLevelName(logging.TRACE, 'TRACE')
+
+
+def trace(self, message, *args, **kwargs):
+    if self.isEnabledFor(TRACE):
+        self._log(TRACE, message, args, **kwargs)
+
+
+logging.Logger.trace = trace
+
+
+def trace(message, *args, **kwargs):
+    logging.log(TRACE, message, *args, **kwargs)
+
+
+logging.trace = trace
 
 
 class NoColorFormatter(Formatter):
@@ -48,6 +69,7 @@ class ColorFormatter(Formatter):
     format = LOG_FORMAT
 
     FORMATS = {
+        TRACE: grey + format + reset,
         DEBUG: grey + format + reset,
         INFO: grey + format + reset,
         WARNING: yellow + format + reset,
@@ -84,14 +106,19 @@ class LoggingCentral:
     def __init__(self, verbosity_level: int):
         self.logger = getLogger()
         self.logger.name = 'songrec'
-        self.logger.setLevel(DEBUG)
+        self.logger.setLevel(TRACE)
 
         self.glib_logger = getLogger('glib_logger')
         self.glib_logger.propagate = False
         self.glib_logger.setLevel(DEBUG)
 
         app_log_handle = StreamHandler()
-        app_log_handle.setLevel(DEBUG if verbosity_level >= 1 else INFO)
+        if verbosity_level >= 3:
+            app_log_handle.setLevel(TRACE)
+        elif verbosity_level >= 1:
+            app_log_handle.setLevel(DEBUG)
+        else:
+            app_log_handle.setLevel(INFO)
         if sys.stderr.isatty():
             app_log_handle.setFormatter(ColorFormatter())
         else:

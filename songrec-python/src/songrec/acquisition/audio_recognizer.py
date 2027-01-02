@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 from gettext import gettext as _, pgettext as C_
+from logging import info, trace
 from threading import Thread
 from struct import unpack
-from logging import info
 
 from songrec.fingerprinting.communication import recognize_song_from_signature
 from songrec.fingerprinting.signature_format import DecodedMessage
@@ -61,7 +61,7 @@ class AudioRecognizer(GObject.Object):
         self.audio_listener.stop()
 
     def on_buffer(self, listener: AudioListener, s16le_16khz_mono_data: bytes):
-        info(
+        trace(
             'Got %d bytes of s16le 16 KHz audio data'
             % len(s16le_16khz_mono_data)
         )

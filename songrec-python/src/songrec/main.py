@@ -2,7 +2,6 @@
 from gettext import gettext as _, pgettext as C_
 from click_default_group import DefaultGroup
 from os.path import dirname, realpath
-from logging import critical, info
 from sys import argv, path
 import click
 
@@ -17,8 +16,10 @@ SRC_DIR = dirname(realpath(SCRIPT_DIR))
 
 path.append(SRC_DIR)
 
-from songrec.cli_main import CLIApplication, CLIOutputType
 from songrec.utils.logging_central import LoggingCentral
+from logging import critical, info
+
+from songrec.cli_main import CLIApplication, CLIOutputType
 
 
 class MainContext:
@@ -42,7 +43,7 @@ class MainContext:
     help='\b\n'
     + _("""-v: Set the log level to DEBUG instead of INFO for SongRec-related messages
 -vv: Set the log level to DEBUG for SongRec-related messages and INFO for library-related messages
--vvv: Set the log level to DEBUG for all libraries"""),
+-vvv: Set the log level TRACE for SongRec-related messages and DEBUG for all libraries"""),
 )
 @click.pass_context
 def songrec(ctx, verbose):
